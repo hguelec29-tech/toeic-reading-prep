@@ -1,0 +1,2565 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Plateforme TOEIC® V2 — Reading &amp; Listening (ETS + Avancé)</title>
+<meta name="description" content="Plateforme autonome de préparation au TOEIC : 12 fiches, 41 sous-notions, 2 413 questions (Standard ETS, Avancé V1, Listening), tests personnalisés avec indices et analyses statistiques." />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='3' fill='%23000091'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='Arial,sans-serif' font-size='14' font-weight='bold' fill='%23ffffff'%3ET2%3C/text%3E%3C/svg%3E" />
+<script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+
+  body.theme-auto {
+    --bg: var(--background, #f4f5f7);
+    --surface: var(--card, #ffffff);
+    --surface-2: var(--content, #eff1f5);
+    --ink: var(--foreground, #161616);
+    --muted: var(--muted-foreground, #525866);
+    --line: var(--border, #d5dae2);
+    --line-strong: var(--card-border, #b4bcc9);
+    --brand: var(--primary, #000091);
+    --brand-ink: var(--primary-foreground, #ffffff);
+    --brand-soft: color-mix(in srgb, var(--primary, #000091) 9%, transparent);
+    --brand-border: color-mix(in srgb, var(--primary, #000091) 30%, var(--border, #d5dae2));
+    --ok: var(--success, #18753c);
+    --ok-soft: color-mix(in srgb, var(--success, #18753c) 12%, transparent);
+    --bad: var(--error, #ce0500);
+    --bad-soft: color-mix(in srgb, var(--error, #ce0500) 11%, transparent);
+    --warn: var(--warning, #9a4b00);
+    --warn-soft: color-mix(in srgb, var(--warning, #9a4b00) 13%, transparent);
+  }
+  body.theme-light {
+    --bg: #f4f5f7; --surface: #ffffff; --surface-2: #eef0f4;
+    --ink: #161616; --muted: #4b5563; --line: #d4dae3; --line-strong: #aeb7c4;
+    --brand: #000091; --brand-ink: #ffffff; --brand-soft: #ebebfa; --brand-border: #b3b3e6;
+    --ok: #18753c; --ok-soft: #e6f4ec; --bad: #ce0500; --bad-soft: #fdecec;
+    --warn: #9a4b00; --warn-soft: #fff3e5;
+  }
+  body.theme-dark {
+    --bg: #11151c; --surface: #1a202c; --surface-2: #222a38;
+    --ink: #e8ecf2; --muted: #9aa5b5; --line: #303a4b; --line-strong: #465369;
+    --brand: #7a8fff; --brand-ink: #0f1420; --brand-soft: rgba(122,143,255,0.14); --brand-border: rgba(122,143,255,0.42);
+    --ok: #46c278; --ok-soft: rgba(70,194,120,0.15); --bad: #ff6b6b; --bad-soft: rgba(255,107,107,0.15);
+    --warn: #f2a64b; --warn-soft: rgba(242,166,75,0.16);
+  }
+
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg); color: var(--ink);
+    font-family: "Marianne", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased;
+  }
+  .tabular { font-variant-numeric: tabular-nums; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-variant-numeric: tabular-nums; }
+
+  /* Header */
+  .site-header { background: var(--surface); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 40; }
+  .official-stripe { height: 3px; background: var(--brand); }
+  .header-inner { max-width: 1320px; margin: 0 auto; padding: 12px 20px 0 20px; }
+  .header-top { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; padding-bottom: 11px; }
+  .brand-block { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .brand-seal {
+    width: 34px; height: 34px; border: 2px solid var(--brand); border-radius: 2px;
+    display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 12px;
+    letter-spacing: 0.03em; color: var(--brand); background: var(--brand-soft); flex-shrink: 0;
+  }
+  .brand-title { margin: 0; font-size: 16px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.2; }
+  .brand-sub { margin: 2px 0 0 0; font-size: 12px; color: var(--muted); }
+  .nav-tabs { display: flex; gap: 2px; overflow-x: auto; -webkit-overflow-scrolling: touch; border-top: 1px solid var(--line); scrollbar-width: thin; }
+  .nav-tab {
+    appearance: none; background: transparent; border: 0; border-bottom: 2px solid transparent;
+    color: var(--muted); font-size: 13px; font-weight: 600; padding: 10px 12px; cursor: pointer;
+    white-space: nowrap; display: inline-flex; align-items: center; gap: 5px;
+    transition: color 0.12s, border-color 0.12s, background-color 0.12s;
+  }
+  .nav-tab:hover { color: var(--ink); background: var(--surface-2); }
+  .nav-tab.active { color: var(--brand); border-bottom-color: var(--brand); }
+  .nav-count { font-size: 12px; font-weight: 600; color: var(--muted); background: var(--surface-2); border: 1px solid var(--line); border-radius: 2px; padding: 0 5px; line-height: 1.4; }
+  .nav-tab.active .nav-count { color: var(--brand); border-color: var(--brand-border); background: var(--brand-soft); }
+
+  .container { max-width: 1320px; margin: 0 auto; padding: 20px; }
+  .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: 18px 20px; min-width: 0; }
+  .panel-tight { padding: 14px 16px; }
+  .panel-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid var(--line); }
+  .section-title { margin: 0; font-size: 18px; font-weight: 700; letter-spacing: -0.01em; }
+  .subsection-title { margin: 0; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+  .muted { color: var(--muted); }
+  .text-xs-min { font-size: 12px; }
+
+  /* Buttons & Inputs */
+  .btn {
+    appearance: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    font-family: inherit; font-size: 13px; font-weight: 600; line-height: 1.25;
+    padding: 8px 13px; border-radius: 3px; border: 1px solid var(--line-strong);
+    background: var(--surface); color: var(--ink); cursor: pointer;
+    transition: background-color 0.12s, border-color 0.12s;
+  }
+  .btn:hover:not(:disabled) { background: var(--surface-2); border-color: var(--ink); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-primary { background: var(--brand); border-color: var(--brand); color: var(--brand-ink); }
+  .btn-primary:hover:not(:disabled) { opacity: 0.92; background: var(--brand); border-color: var(--brand); }
+  .btn-danger { color: var(--bad); border-color: var(--bad); background: transparent; }
+  .btn-danger:hover:not(:disabled) { background: var(--bad-soft); }
+  .btn-hint { color: var(--warn); border-color: var(--warn); background: var(--warn-soft); }
+  .btn-sm { padding: 5px 10px; font-size: 12px; }
+  .btn-xs { padding: 4px 8px; font-size: 12px; }
+  .select, .input { font-family: inherit; font-size: 13px; padding: 6px 10px; border-radius: 3px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); }
+  .select:focus, .input:focus { outline: 2px solid var(--brand); outline-offset: 1px; }
+
+  .badge { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; padding: 2px 7px; border-radius: 2px; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink); white-space: nowrap; }
+  .badge-brand { background: var(--brand-soft); border-color: var(--brand-border); color: var(--brand); }
+  .badge-ok { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); }
+  .badge-bad { background: var(--bad-soft); border-color: var(--bad); color: var(--bad); }
+  .badge-warn { background: var(--warn-soft); border-color: var(--warn); color: var(--warn); }
+
+  .progress-track { width: 100%; height: 7px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 2px; overflow: hidden; }
+  .progress-fill { height: 100%; background: var(--brand); transition: width 0.2s; }
+  .progress-fill.ok { background: var(--ok); }
+  .progress-fill.warn { background: var(--warn); }
+  .progress-fill.bad { background: var(--bad); }
+
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 12px; }
+  .kpi-card { background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: 13px 15px; min-width: 0; }
+  .kpi-label { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; color: var(--muted); margin: 0 0 5px 0; }
+  .kpi-value { font-size: 24px; font-weight: 700; line-height: 1.15; margin: 0; font-variant-numeric: tabular-nums; }
+  .kpi-meta { font-size: 12px; color: var(--muted); margin-top: 5px; }
+
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(275px, 1fr)); gap: 12px; }
+  .item-card { background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .item-card:hover { border-color: var(--line-strong); }
+
+  .table-wrap { width: 100%; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table.data-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  table.data-table th, table.data-table td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  table.data-table th { background: var(--surface-2); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; color: var(--muted); white-space: nowrap; }
+  table.data-table tbody tr:hover { background: var(--surface-2); }
+  tr.subtopic-row td { background: var(--surface-2); font-size: 12px; padding: 7px 10px; }
+  tr.subtopic-row:hover td { background: var(--brand-soft); }
+
+  .notice-bar {
+    background: var(--brand-soft); border: 1px solid var(--brand-border); border-left: 4px solid var(--brand);
+    border-radius: 3px; padding: 11px 15px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
+  .alert-warn {
+    background: var(--warn-soft); border: 1px solid var(--warn); border-left: 4px solid var(--warn);
+    border-radius: 3px; padding: 11px 15px; font-size: 13px;
+  }
+  .alert-ok {
+    background: var(--ok-soft); border: 1px solid var(--ok); border-left: 4px solid var(--ok);
+    border-radius: 3px; padding: 11px 15px; font-size: 13px;
+  }
+
+  .seg-group { display: inline-flex; border: 1px solid var(--line-strong); border-radius: 3px; overflow: hidden; background: var(--surface); flex-wrap: wrap; }
+  .seg-btn { border: 0; border-right: 1px solid var(--line); background: transparent; color: var(--muted); padding: 7px 12px; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+  .seg-btn:last-child { border-right: 0; }
+  .seg-btn.active { background: var(--brand); color: var(--brand-ink); }
+
+  /* Lessons */
+  .lessons-layout { display: grid; grid-template-columns: 310px minmax(0, 1fr); gap: 16px; align-items: start; }
+  .lesson-list-item { width: 100%; text-align: left; background: transparent; border: 0; border-bottom: 1px solid var(--line); padding: 10px 12px; cursor: pointer; color: var(--ink); display: flex; gap: 10px; align-items: flex-start; }
+  .lesson-list-item:hover { background: var(--surface-2); }
+  .lesson-list-item.active { background: var(--brand-soft); box-shadow: inset 3px 0 0 var(--brand); }
+  .lesson-code { font-size: 12px; font-weight: 700; color: var(--brand); font-family: ui-monospace, SFMono-Regular, monospace; min-width: 30px; padding-top: 1px; }
+  .trap-box { border: 1px solid var(--line); border-left: 3px solid var(--bad); background: var(--surface-2); border-radius: 3px; padding: 9px 12px; margin-top: 8px; font-size: 13px; }
+  .hint-box { border: 1px solid var(--warn); border-left: 3px solid var(--warn); background: var(--warn-soft); border-radius: 3px; padding: 9px 12px; margin-top: 10px; font-size: 13px; }
+
+  .topic-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(195px, 1fr)); gap: 8px; }
+  .topic-btn { text-align: left; background: var(--surface); border: 1px solid var(--line); border-radius: 3px; padding: 9px 11px; cursor: pointer; color: var(--ink); display: flex; flex-direction: column; gap: 4px; }
+  .topic-btn:hover { border-color: var(--line-strong); background: var(--surface-2); }
+  .topic-btn.active { border-color: var(--brand); background: var(--brand-soft); box-shadow: inset 3px 0 0 var(--brand); }
+
+  /* Runner Header & Dual Timer */
+  .runner-header { position: sticky; top: 0; z-index: 45; background: var(--surface); border-bottom: 1px solid var(--line); box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+  .runner-header-inner { max-width: 1360px; margin: 0 auto; padding: 9px 20px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .timer-pill {
+    display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--line-strong);
+    background: var(--surface-2); border-radius: 3px; padding: 5px 10px;
+    font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums;
+  }
+  .timer-pill.running { border-color: var(--brand-border); background: var(--brand-soft); color: var(--brand); }
+  .timer-pill.paused { border-color: var(--warn); background: var(--warn-soft); color: var(--warn); }
+  .timer-pill.pace-ok { border-color: var(--ok); background: var(--ok-soft); color: var(--ok); }
+  .timer-pill.pace-over { border-color: var(--bad); background: var(--bad-soft); color: var(--bad); }
+  .timer-dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; flex-shrink: 0; }
+
+  .runner-body { max-width: 1360px; margin: 0 auto; padding: 18px 20px 36px 20px; }
+  .split-pane { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+  .doc-pane { position: sticky; top: 82px; max-height: calc(100vh - 100px); overflow-y: auto; padding-right: 4px; min-width: 0; }
+
+  /* Authentic ETS Document Frames */
+  .doc-card { background: var(--surface); border: 1px solid var(--line); border-radius: 4px; margin-bottom: 14px; overflow: hidden; min-width: 0; }
+  .doc-card-head { background: var(--surface-2); border-bottom: 1px solid var(--line); padding: 9px 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .doc-card-body { padding: 15px 16px; font-size: 14px; line-height: 1.62; min-width: 0; }
+
+  .doc-style-pinned {
+    border: 1px solid var(--line-strong);
+    box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.08);
+    position: relative;
+  }
+  .doc-pin-bar {
+    display: flex; align-items: center; justify-content: center; padding: 8px 0 2px 0;
+    background: var(--surface);
+  }
+  .doc-pin-dot {
+    width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--line-strong);
+    background: var(--surface-2); box-shadow: inset 0 2px 0 rgba(255,255,255,0.5);
+  }
+
+  .doc-style-article {
+    border-left: 0; border-right: 0; border-top: 3px solid var(--ink); border-bottom: 3px solid var(--ink);
+    border-radius: 0;
+  }
+  .doc-style-article .doc-card-head { background: var(--surface); border-bottom: 1px solid var(--line); }
+  .doc-style-article .doc-card-body { font-family: Georgia, "Times New Roman", serif; font-size: 14.5px; line-height: 1.68; }
+
+  .doc-style-browser, .doc-style-cart {
+    border: 2px solid var(--line-strong); border-radius: 6px;
+  }
+  .browser-chrome {
+    background: var(--surface-2); border-bottom: 1px solid var(--line-strong);
+    padding: 7px 12px; display: flex; align-items: center; gap: 8px;
+  }
+  .browser-url {
+    flex: 1; background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 3px 11px; font-size: 12px; color: var(--muted); font-family: ui-monospace, SFMono-Regular, monospace;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .cart-cta {
+    margin-top: 10px; display: flex; justify-content: flex-end;
+  }
+  .cart-cta-btn {
+    border: 1px solid var(--ink); border-radius: 14px; padding: 4px 14px; font-size: 12px;
+    font-weight: 700; background: var(--surface-2); color: var(--ink);
+  }
+
+  .doc-style-phone {
+    max-width: 440px; margin: 0 auto 14px auto;
+    border: 4px solid var(--ink); border-radius: 22px; overflow: hidden;
+    background: var(--surface);
+  }
+  .phone-notch {
+    background: var(--ink); color: var(--surface); padding: 6px 14px;
+    font-size: 12px; font-weight: 600; display: flex; justify-content: space-between; align-items: center;
+  }
+  .phone-footer {
+    border-top: 1px solid var(--line); padding: 8px 12px; display: flex; gap: 8px; align-items: center;
+    background: var(--surface-2);
+  }
+  .phone-input-fake {
+    flex: 1; height: 28px; border: 1px solid var(--line-strong); border-radius: 3px; background: var(--surface);
+  }
+  .phone-send-fake {
+    border: 1px solid var(--line-strong); border-radius: 3px; padding: 3px 10px; font-size: 12px; font-weight: 700; background: var(--surface);
+  }
+
+  .doc-style-email .doc-meta-grid {
+    padding: 0; border-radius: 2px; overflow: hidden;
+  }
+  .doc-style-email .doc-meta-row {
+    padding: 5px 10px; border-bottom: 1px solid var(--line); background: var(--surface);
+  }
+  .doc-style-email .doc-meta-row:last-child { border-bottom: 0; }
+  .doc-style-email .doc-meta-key { background: var(--surface-2); padding: 0 6px; border-radius: 2px; }
+
+  .doc-style-notice {
+    border: 1px solid var(--ink); border-radius: 2px;
+  }
+
+  .doc-meta-grid { background: var(--surface-2); border: 1px solid var(--line); border-radius: 3px; padding: 8px 12px; margin-bottom: 14px; font-size: 12px; line-height: 1.5; }
+  .doc-meta-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .doc-meta-key { font-weight: 700; color: var(--muted); min-width: 72px; }
+  .doc-body-p { margin: 0 0 11px 0; white-space: pre-line; }
+  .doc-body-p:last-child { margin-bottom: 0; }
+
+  .doc-photo-fig { margin: 0 0 14px 0; border: 1px solid var(--line); border-radius: 3px; overflow: hidden; background: var(--surface-2); }
+  .doc-photo-fig img { display: block; width: 100%; height: auto; max-height: 310px; object-fit: cover; }
+  .doc-photo-fig figcaption { font-size: 12px; color: var(--muted); padding: 6px 10px; border-top: 1px solid var(--line); }
+
+  .doc-table-wrap { margin: 12px 0; width: 100%; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--line); border-radius: 3px; }
+  .doc-table-wrap table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .doc-table-wrap th, .doc-table-wrap td { padding: 7px 10px; border-bottom: 1px solid var(--line); text-align: left; }
+  .doc-table-wrap th { background: var(--surface-2); font-size: 12px; font-weight: 700; color: var(--muted); }
+  .doc-table-wrap tr:last-child td { border-bottom: 0; }
+
+  .chat-thread { display: flex; flex-direction: column; gap: 8px; margin: 4px 0; }
+  .chat-msg { background: var(--surface-2); border: 1px solid var(--line); border-left: 3px solid var(--brand); border-radius: 3px; padding: 8px 11px; }
+  .chat-msg-head { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; margin-bottom: 2px; }
+  .chat-msg-sender { font-weight: 700; color: var(--ink); font-size: 12px; }
+  .chat-msg-time { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 12px; }
+
+  .chart-box { border: 1px solid var(--line); border-radius: 3px; padding: 12px; margin: 12px 0; background: var(--surface); }
+  .chart-title { font-size: 13px; font-weight: 700; margin: 0 0 8px 0; }
+
+  /* Blanks & Question Cards */
+  .blank-slot { display: inline-block; min-width: 78px; border-bottom: 2px solid var(--brand); text-align: center; font-weight: 700; color: var(--brand); padding: 0 6px; margin: 0 2px; }
+  .blank-pill { display: inline-block; padding: 1px 7px; border-radius: 2px; border: 1px solid var(--brand-border); background: var(--brand-soft); color: var(--brand); font-weight: 700; font-size: 13px; margin: 0 2px; }
+  .blank-pill.ok { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); }
+  .blank-pill.bad { background: var(--bad-soft); border-color: var(--bad); color: var(--bad); }
+
+  .q-card { background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: 15px 17px; margin-bottom: 13px; }
+  .q-prompt { font-size: 15px; font-weight: 600; line-height: 1.5; margin: 8px 0 13px 0; }
+  .options-list { display: flex; flex-direction: column; gap: 7px; }
+  .opt-btn {
+    width: 100%; text-align: left; display: flex; align-items: flex-start; gap: 10px;
+    padding: 9px 12px; border-radius: 3px; border: 1px solid var(--line-strong);
+    background: var(--surface); color: var(--ink); cursor: pointer; font-family: inherit; font-size: 14px; line-height: 1.4;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--brand); background: var(--surface-2); }
+  .opt-btn.selected { border-color: var(--brand); background: var(--brand-soft); box-shadow: inset 3px 0 0 var(--brand); }
+  .opt-btn.is-correct { border-color: var(--ok); background: var(--ok-soft); box-shadow: inset 3px 0 0 var(--ok); }
+  .opt-btn.is-wrong { border-color: var(--bad); background: var(--bad-soft); box-shadow: inset 3px 0 0 var(--bad); }
+  .opt-btn:disabled { cursor: default; }
+  .opt-letter { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border: 1px solid var(--line-strong); border-radius: 2px; font-size: 12px; font-weight: 700; flex-shrink: 0; background: var(--surface); }
+  .opt-btn.selected .opt-letter { background: var(--brand); color: var(--brand-ink); border-color: var(--brand); }
+  .opt-btn.is-correct .opt-letter { background: var(--ok); color: #fff; border-color: var(--ok); }
+  .opt-btn.is-wrong .opt-letter { background: var(--bad); color: #fff; border-color: var(--bad); }
+
+  .corr-box { margin-top: 13px; border: 1px solid var(--line); border-left: 4px solid var(--ok); border-radius: 3px; background: var(--surface-2); padding: 11px 14px; font-size: 13px; line-height: 1.55; }
+  .corr-box.wrong { border-left-color: var(--bad); }
+  .corr-title { font-weight: 700; margin-bottom: 6px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .corr-sentence { background: var(--surface); border: 1px solid var(--line); border-radius: 3px; padding: 8px 11px; margin: 7px 0; font-size: 14px; }
+  .corr-evidence { background: var(--surface); border: 1px dashed var(--line-strong); border-radius: 3px; padding: 7px 10px; margin: 7px 0; font-size: 12px; color: var(--muted); }
+  .hl-ok { background: var(--ok-soft); color: var(--ok); font-weight: 700; padding: 0 4px; border-radius: 2px; border-bottom: 1px solid var(--ok); }
+  .hl-bad { background: var(--bad-soft); color: var(--bad); text-decoration: line-through; padding: 0 4px; border-radius: 2px; }
+
+  .audio-bar {
+    background: var(--surface-2); border: 1px solid var(--line-strong); border-radius: 4px;
+    padding: 11px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 12px;
+  }
+  .script-box {
+    background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--brand);
+    border-radius: 3px; padding: 11px 14px; font-size: 13px; line-height: 1.6; margin-top: 10px;
+  }
+
+  .nav-strip { display: flex; flex-wrap: wrap; gap: 4px; padding: 10px 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 4px; margin-bottom: 16px; }
+  .nav-cell { min-width: 34px; height: 28px; border: 1px solid var(--line); border-radius: 2px; background: var(--surface-2); color: var(--muted); font-size: 12px; font-weight: 600; cursor: pointer; font-variant-numeric: tabular-nums; padding: 0 5px; }
+  .nav-cell.answered { background: var(--brand-soft); border-color: var(--brand-border); color: var(--brand); }
+  .nav-cell.current { background: var(--brand); border-color: var(--brand); color: var(--brand-ink); }
+
+  .doc-jump-bar { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+
+  .modal-backdrop { position: fixed; inset: 0; background: rgba(15,20,30,0.58); z-index: 80; display: flex; align-items: center; justify-content: center; padding: 16px; }
+  .modal-dialog { background: var(--surface); border: 1px solid var(--line-strong); border-radius: 4px; width: 100%; max-width: 840px; max-height: 88vh; display: flex; flex-direction: column; overflow: hidden; }
+  .modal-head { padding: 12px 18px; border-bottom: 1px solid var(--line); background: var(--surface-2); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .modal-body { padding: 18px; overflow-y: auto; }
+
+  .site-footer { max-width: 1320px; margin: 24px auto 0 auto; padding: 14px 20px 28px 20px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+  .hidden { display: none !important; }
+  .stack-sm > * + * { margin-top: 10px; }
+  .stack-md > * + * { margin-top: 16px; }
+  .row-wrap { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .row-between { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+
+  @media (max-width: 960px) {
+    .split-pane { grid-template-columns: minmax(0, 1fr); }
+    .doc-pane { position: static; max-height: none; overflow: visible; padding-right: 0; }
+    .lessons-layout { grid-template-columns: minmax(0, 1fr); }
+    .lessons-layout > *, .split-pane > * { min-width: 0; max-width: 100%; }
+    .mobile-hide { display: none !important; }
+  }
+  @media (min-width: 961px) {
+    .desktop-hide { display: none !important; }
+  }
+  @media (max-width: 640px) {
+    .container, .header-inner, .runner-header-inner, .runner-body { padding-left: 12px; padding-right: 12px; }
+    .panel { padding: 14px; }
+    .kpi-value { font-size: 21px; }
+    .section-title { font-size: 16px; }
+  }
+</style>
+</head>
+<body class="theme-auto">
+<div id="app"><div style="padding:40px;text-align:center;color:#525866">Chargement de la plateforme TOEIC®…</div></div>
+
+<script>window.TOEIC_MODE = 'site'; window.TOEIC_MANIFEST = {"meta":{"builtAt":"2026-12-29 15:46 UTC","totalQuestions":2413,"counts":{"lessons":12,"subtopics":41,"focus":600,"v1_part5":75,"v1_part6":48,"v1_part7":50,"v1_part8":50,"v1_exams":500,"ets_part5":125,"ets_part6":120,"ets_part7":125,"ets_part8":125,"ets_exams":500,"listening":95}},"images":["img_office","img_conference","img_warehouse","img_product","img_hotel","img_cafe","img_transit","img_store","img_p1_meeting","img_p1_laptop","img_p1_delivery","img_p1_presentation"],"exams_ets":[{"id":"exam_ets_1","title":"Examen Blanc ETS n°1","subtitle":"100 Q calibrées ETS (ST-05) · 75 min","sectors":"Commerce local, Aérien/Voyages, Support informatique, Bibliothèques/Associatif, Services à domicile, Traiteur","targetSec":4500,"file":"exam_ets_1.json"},{"id":"exam_ets_2","title":"Examen Blanc ETS n°2","subtitle":"100 Q calibrées ETS (ST-05) · 75 min","sectors":"Hôtellerie, Presse/Édition, Banque/Facturation, Garage/Auto, Recrutement RH, Fournitures de bureau","targetSec":4500,"file":"exam_ets_2.json"},{"id":"exam_ets_3","title":"Examen Blanc ETS n°3","subtitle":"100 Q calibrées ETS (ST-05) · 75 min","sectors":"Sport/Bien-être, Livraison alimentaire, Messagerie/Colis, Rénovation/Architecture, Musées/Expos, Télécoms","targetSec":4500,"file":"exam_ets_3.json"},{"id":"exam_ets_4","title":"Examen Blanc ETS n°4","subtitle":"100 Q calibrées ETS (ST-05) · 75 min","sectors":"Cliniques/Santé, Immobilier locatif, Fabrication/Qualité, Ateliers de formation, Transports urbains, E-commerce","targetSec":4500,"file":"exam_ets_4.json"},{"id":"exam_ets_5","title":"Examen Blanc ETS n°5","subtitle":"100 Q calibrées ETS (ST-05) · 75 min","sectors":"Agences marketing, Énergie verte, Mode/Vêtements, Imprimerie/Design, Assurances, Parcs/Services municipaux","targetSec":4500,"file":"exam_ets_5.json"}],"exams_v1":[{"id":"exam_1","title":"Examen Blanc n°1","subtitle":"TOEIC® Reading complet — 100 questions · 75 min","sectors":"SaaS/Tech, Aviation, Retail, Juridique, Santé, Architecture","targetSec":4500,"file":"exam_1.json"},{"id":"exam_2","title":"Examen Blanc n°2","subtitle":"TOEIC® Reading complet — 100 questions · 75 min","sectors":"Industrie/Logistique, Finance/Banque, Hôtellerie/Événementiel, Édition, Énergie, Télécoms","targetSec":4500,"file":"exam_2.json"},{"id":"exam_3","title":"Examen Blanc n°3","subtitle":"TOEIC® Reading complet — 100 questions · 75 min","sectors":"Pharma/Biotech, Restauration/Traiteur, Immobilier, Conseil, Automobile, Formation","targetSec":4500,"file":"exam_3.json"},{"id":"exam_4","title":"Examen Blanc n°4","subtitle":"TOEIC® Reading complet — 100 questions · 75 min","sectors":"E-commerce, Transport maritime, Musées/Culture, Assurances, Agroalimentaire, Recrutement RH","targetSec":4500,"file":"exam_4.json"},{"id":"exam_5","title":"Examen Blanc n°5","subtitle":"TOEIC® Reading complet — 100 questions · 75 min","sectors":"Énergies renouvelables, Transport ferroviaire, Électronique, Mode/Textile, Sport/Bien-être, Services municipaux","targetSec":4500,"file":"exam_5.json"}],"files":["lessons.json","subtopics.json","focus_01_04.json","focus_05_08.json","focus_09_12.json","practice_p5_p6.json","practice_p7_p8.json","exam_1.json","exam_2.json","exam_3.json","exam_4.json","exam_5.json","ets_p5.json","ets_p6.json","ets_p7.json","ets_p8.json","exam_ets_1.json","exam_ets_2.json","exam_ets_3.json","exam_ets_4.json","exam_ets_5.json","listening.json"]};</script>
+
+<script>
+(function () {
+  "use strict";
+
+  const MODE = window.TOEIC_MODE || "standalone";
+  const MANIFEST = window.TOEIC_MANIFEST || null;
+  const BUNDLED = window.TOEIC_BUNDLED || null;
+  const BUNDLED_IMAGES = window.TOEIC_IMAGES || {};
+
+  const STORAGE_KEY = "toeic_prep_v2_state";
+  const LEGACY_KEY = "toeic_prep_v1_state";
+  const LETTERS = ["A", "B", "C", "D"];
+  const EXAM_STRICT_LIMIT = 4500;
+
+  // Per-question target seconds (consistent with official 75 min = 4500 s Reading exam)
+  // Part 5: 30 × 20s = 600s | Part 6: 16 × 30s = 480s | Part 7: 29 × 55s = 1595s | Part 8: 25 × 72s = 1800s (total 4475s ≈ 75 min)
+  const TARGET_PER_Q = {
+    focus: 20, part5: 20, part6: 30, part7: 55, part8: 72,
+    exam: 45, custom: 25, listening: 30
+  };
+  const PART_TARGET_Q = { "Part 5": 20, "Part 6": 30, "Part 7": 55, "Part 8": 72 };
+
+  const cache = {
+    lessons: [],
+    subtopics: [],
+    lessonMap: {},
+    subMap: {},
+    files: {}
+  };
+
+  let state = null;
+  let viewMode = "shell"; // 'shell' | 'runner' | 'summary'
+  let timerInterval = null;
+  let lastTickAt = null;
+  let pauseReason = null; // null | 'correction' | 'manual' | 'modal' | 'hidden'
+  let lessonModal = null;
+  let strictShowNav = false;
+  let loadingMsg = "";
+  let allReadingLoaded = false;
+
+  // Listening playback state
+  let audioStatus = ""; // "", "preread", "playing", "paused", "fallback"
+  let audioPreTimer = null;
+  let preReadSecLeft = 0;
+
+  function defaultState() {
+    return {
+      theme: "auto",
+      activeTab: "dashboard",
+      selectedLessonId: "g01",
+      lessonSearch: "",
+      mobileLessonView: "list",
+      selectedFocusTopic: "g01",
+      practiceTier: "ets",     // 'ets' | 'v1'
+      practiceFilter: "all",
+      examTier: "ets",         // 'ets' | 'v1'
+      examMode: "guided",      // 'guided' | 'strict'
+      historyFilter: "all",
+      chartScope: "global",    // 'global' | 'g01'.. | subTopicId
+      expandedTopics: {},      // gid -> bool
+      listeningPart: "part1",  // 'part1' | 'part2' | 'part3' | 'part4'
+      lsAccent: "auto",        // 'auto' | 'en-US' | 'en-GB' | 'en-AU'
+      lsRate: 1.0,
+      lsPreRead: true,
+      history: [],
+      bestBySet: {},
+      grammarStats: {},        // gid -> { correct, total }
+      subTopicStats: {},       // sid -> { correct, total, wrongStreak }
+      attempts: [],            // [{ ts, qid, setId, category, part, grammarId, subTopic, ok, sec }]
+      listeningStats: {},      // p1..p4 -> { correct, total }
+      customMode: "mixed",     // 'mixed' | 'grammar' | 'reading'
+      activeHints: {},         // qid -> true (for custom tests)
+      activeSession: null,
+      summarySession: null,
+      summaryFilter: "all",
+      confirmReset: false
+    };
+  }
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) return Object.assign(defaultState(), JSON.parse(raw));
+      const oldRaw = localStorage.getItem(LEGACY_KEY);
+      if (oldRaw) {
+        const old = JSON.parse(oldRaw);
+        const migrated = Object.assign(defaultState(), {
+          theme: old.theme || "auto",
+          history: Array.isArray(old.history) ? old.history : [],
+          bestBySet: old.bestBySet || {},
+          grammarStats: old.grammarStats || {}
+        });
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(migrated));
+        return migrated;
+      }
+    } catch (e) {}
+    return defaultState();
+  }
+
+  function saveState() {
+    try {
+      if (state.attempts && state.attempts.length > 4000) {
+        state.attempts = state.attempts.slice(-4000);
+      }
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {}
+  }
+
+  function applyTheme() {
+    document.body.classList.remove("theme-auto", "theme-light", "theme-dark");
+    const t = ["auto", "light", "dark"].includes(state.theme) ? state.theme : "auto";
+    document.body.classList.add("theme-" + t);
+  }
+
+  function esc(str) {
+    return String(str == null ? "" : str)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+
+  function imgUrl(id) {
+    if (!id) return "";
+    if (MODE === "standalone") return BUNDLED_IMAGES[id] || "";
+    return `./assets/${id}.jpg`;
+  }
+
+  function fmtTime(sec) {
+    const neg = sec < 0;
+    const s = Math.abs(Math.round(sec || 0));
+    const h = Math.floor(s / 3600);
+    const m = Math.floor((s % 3600) / 60);
+    const r = s % 60;
+    const pad = n => (n < 10 ? "0" + n : "" + n);
+    const core = h > 0 ? `${h}:${pad(m)}:${pad(r)}` : `${pad(m)}:${pad(r)}`;
+    return neg ? `-${core}` : core;
+  }
+
+  function fmtDate(iso) {
+    if (!iso) return "—";
+    try {
+      const d = new Date(iso);
+      return d.toLocaleDateString("fr-FR", { day: "2-digit", month: "2-digit", year: "2-digit" }) +
+        " " + d.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+    } catch (e) { return String(iso).slice(0, 10); }
+  }
+
+  function estimateSectionScore(pct) {
+    const pts = [
+      [0,5],[15,25],[25,75],[35,125],[45,180],[55,240],
+      [65,305],[70,335],[75,370],[80,400],[85,430],[90,455],[95,480],[100,495]
+    ];
+    const x = Math.max(0, Math.min(100, pct));
+    for (let i = 1; i < pts.length; i++) {
+      if (x <= pts[i][0]) {
+        const [x0, y0] = pts[i - 1], [x1, y1] = pts[i];
+        return Math.round((y0 + ((x - x0) / (x1 - x0)) * (y1 - y0)) / 5) * 5;
+      }
+    }
+    return 495;
+  }
+
+  /* Wilson 95% confidence interval */
+  function wilsonCI(k, n, z = 1.96) {
+    if (!n || n <= 0) return null;
+    const p = k / n;
+    const z2 = z * z;
+    const denom = 1 + z2 / n;
+    const center = (p + z2 / (2 * n)) / denom;
+    const margin = (z * Math.sqrt((p * (1 - p) + z2 / (4 * n)) / n)) / denom;
+    return {
+      pct: Math.round(100 * p),
+      lo: Math.max(0, Math.round(100 * (center - margin))),
+      hi: Math.min(100, Math.round(100 * (center + margin)))
+    };
+  }
+
+  function reliabilityLabel(n) {
+    if (!n) return "Non évalué";
+    if (n < 5) return "Très faible";
+    if (n < 12) return "Faible";
+    if (n < 25) return "Moyenne";
+    return "Solide";
+  }
+
+  function getHeterogeneity(gid) {
+    const subs = cache.subtopics.filter(s => s.grammarId === gid);
+    const evaluated = subs
+      .map(s => {
+        const st = state.subTopicStats[s.id];
+        return st && st.total >= 3 ? { id: s.id, label: s.label, pct: Math.round((100 * st.correct) / st.total), n: st.total } : null;
+      })
+      .filter(Boolean);
+    if (evaluated.length < 2) return null;
+    evaluated.sort((a, b) => a.pct - b.pct);
+    const spread = evaluated[evaluated.length - 1].pct - evaluated[0].pct;
+    return spread >= 25 ? { spread, weakest: evaluated[0], strongest: evaluated[evaluated.length - 1] } : null;
+  }
+
+  function subTopicLabel(sid) {
+    const s = cache.subMap[sid];
+    return s ? s.label : sid;
+  }
+  function grammarLabel(gid) {
+    if (gid === "vocab") return "Vocabulaire professionnel";
+    if (gid === "reading") return "Compréhension écrite";
+    const l = cache.lessonMap[gid];
+    return l ? `${l.code} — ${l.title}` : gid;
+  }
+  function grammarShort(gid) {
+    if (gid === "vocab") return "Vocab";
+    if (gid === "reading") return "Lecture";
+    const l = cache.lessonMap[gid];
+    return l ? l.code : gid;
+  }
+
+  /* ================== DATA LOADING (DUAL SITE / STANDALONE) ================== */
+  async function loadFile(name) {
+    if (cache.files[name]) return cache.files[name];
+    if (MODE === "standalone") {
+      if (name === "lessons.json") cache.files[name] = BUNDLED.lessons;
+      else if (name === "subtopics.json") cache.files[name] = BUNDLED.subtopics;
+      else if (name === "focus_01_04.json" || name === "focus_05_08.json" || name === "focus_09_12.json") cache.files[name] = BUNDLED.focus;
+      else if (name === "practice_p5_p6.json") cache.files[name] = { part5: BUNDLED.practice.v1.part5, part6: BUNDLED.practice.v1.part6 };
+      else if (name === "practice_p7_p8.json") cache.files[name] = { part7: BUNDLED.practice.v1.part7, part8: BUNDLED.practice.v1.part8 };
+      else if (name === "ets_p5.json") cache.files[name] = BUNDLED.practice.ets.part5;
+      else if (name === "ets_p6.json") cache.files[name] = BUNDLED.practice.ets.part6;
+      else if (name === "ets_p7.json") cache.files[name] = BUNDLED.practice.ets.part7;
+      else if (name === "ets_p8.json") cache.files[name] = BUNDLED.practice.ets.part8;
+      else if (name === "listening.json") cache.files[name] = BUNDLED.listening;
+      else if (name.startsWith("exam_ets_")) {
+        const idx = parseInt(name.replace(/\D/g, ""), 10) - 1;
+        cache.files[name] = BUNDLED.exams.ets[idx];
+      } else if (name.startsWith("exam_")) {
+        const idx = parseInt(name.replace(/\D/g, ""), 10) - 1;
+        cache.files[name] = BUNDLED.exams.v1[idx];
+      }
+      return cache.files[name];
+    }
+    const resp = await fetch(`./data/${name}`);
+    if (!resp.ok) throw new Error(`Impossible de charger ${name} (${resp.status})`);
+    const json = await resp.json();
+    cache.files[name] = json;
+    return json;
+  }
+
+  async function initData() {
+    const [lessons, subtopics] = await Promise.all([loadFile("lessons.json"), loadFile("subtopics.json")]);
+    cache.lessons = lessons;
+    cache.subtopics = subtopics;
+    lessons.forEach(l => { cache.lessonMap[l.id] = l; });
+    subtopics.forEach(s => { cache.subMap[s.id] = s; });
+  }
+
+  function focusFileFor(gid) {
+    const n = parseInt(gid.slice(1), 10);
+    if (n <= 4) return "focus_01_04.json";
+    if (n <= 8) return "focus_05_08.json";
+    return "focus_09_12.json";
+  }
+
+  async function ensureTabLoaded(tab) {
+    loadingMsg = "Chargement des données…";
+    render();
+    try {
+      if (tab === "focus") {
+        await loadFile(focusFileFor(state.selectedFocusTopic));
+      } else if (tab === "practice") {
+        if (state.practiceTier === "ets") {
+          await Promise.all([loadFile("ets_p5.json"), loadFile("ets_p6.json"), loadFile("ets_p7.json"), loadFile("ets_p8.json")]);
+        } else {
+          await Promise.all([loadFile("practice_p5_p6.json"), loadFile("practice_p7_p8.json")]);
+        }
+      } else if (tab === "listening") {
+        await loadFile("listening.json");
+      }
+    } catch (e) {
+      console.error(e);
+    } finally {
+      loadingMsg = "";
+      render();
+    }
+  }
+
+  async function ensureAllReadingLoaded() {
+    if (allReadingLoaded) return;
+    loadingMsg = "Préparation du moteur adaptatif (chargement des banques)…";
+    render();
+    const files = [
+      "focus_01_04.json", "focus_05_08.json", "focus_09_12.json",
+      "practice_p5_p6.json", "practice_p7_p8.json",
+      "ets_p5.json", "ets_p6.json", "ets_p7.json", "ets_p8.json",
+      "exam_ets_1.json", "exam_ets_2.json"
+    ];
+    await Promise.all(files.map(loadFile));
+    allReadingLoaded = true;
+    loadingMsg = "";
+  }
+
+  /* ================== DUAL TIMER ENGINE ================== */
+  function startTimer() {
+    const sess = state.activeSession;
+    if (!sess) return;
+    pauseReason = null;
+    if (sess.timerRunning) return;
+    sess.timerRunning = true;
+    lastTickAt = Date.now();
+    if (!timerInterval) timerInterval = setInterval(tickTimer, 250);
+    updateTimerDOM();
+    saveState();
+  }
+
+  function pauseTimer(reason) {
+    const sess = state.activeSession;
+    if (!sess) return;
+    if (sess.timerRunning && lastTickAt != null) {
+      const dt = Math.max(0, (Date.now() - lastTickAt) / 1000);
+      sess.elapsedSec += dt;
+      sess.unitElapsedSec = (sess.unitElapsedSec || 0) + dt;
+    }
+    sess.timerRunning = false;
+    lastTickAt = null;
+    if (reason) pauseReason = reason;
+    if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+    updateTimerDOM();
+    saveState();
+  }
+
+  function tickTimer() {
+    const sess = state.activeSession;
+    if (!sess || !sess.timerRunning) {
+      if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+      return;
+    }
+    const now = Date.now();
+    if (lastTickAt != null) {
+      const dt = Math.max(0, (now - lastTickAt) / 1000);
+      sess.elapsedSec += dt;
+      sess.unitElapsedSec = (sess.unitElapsedSec || 0) + dt;
+    }
+    lastTickAt = now;
+    if (sess.mode === "strict" && sess.timeLimitSec && sess.elapsedSec >= sess.timeLimitSec) {
+      sess.elapsedSec = sess.timeLimitSec;
+      finishSession();
+      return;
+    }
+    updateTimerDOM();
+  }
+
+  function getCurrentUnitTarget(sess) {
+    const u = sess.units[sess.unitIndex];
+    if (!u) return 20;
+    if (u.kind === "single" || u.kind === "ls_p1" || u.kind === "ls_p2") {
+      if (sess.category === "custom") return 25;
+      return u.kind === "ls_p2" ? 12 : 20;
+    }
+    if (u.kind === "part6") return 120; // 4 × 30s
+    if (u.kind === "ls_p3" || u.kind === "ls_p4") return 90;
+    const nq = u.questions.length;
+    if (u.part === "Part 8" || (u.passage && u.passage.documents && u.passage.documents.length > 1)) return nq * 72;
+    return nq * 55;
+  }
+
+  function updateTimerDOM() {
+    const elTotal = document.getElementById("runner-timer-pill");
+    const elPace = document.getElementById("runner-pace-pill");
+    const sess = state.activeSession;
+    if (!sess) return;
+    if (elTotal) {
+      const isStrict = sess.mode === "strict" && sess.timeLimitSec;
+      const displaySec = isStrict ? Math.max(0, sess.timeLimitSec - sess.elapsedSec) : sess.elapsedSec;
+      elTotal.className = "timer-pill " + (sess.timerRunning ? "running" : "paused");
+      const reasonText =
+        pauseReason === "correction" ? "En pause — Correction" :
+        pauseReason === "modal" ? "En pause — Fiche" :
+        pauseReason === "hidden" ? "En pause — Onglet inactif" : "En pause";
+      elTotal.innerHTML = `<span class="timer-dot"></span><span>${fmtTime(displaySec)}</span><span class="text-xs-min" style="opacity:0.9">${sess.timerRunning ? (isStrict ? "Temps restant" : "Total actif") : reasonText}</span>`;
+    }
+    if (elPace) {
+      const target = getCurrentUnitTarget(sess);
+      const used = sess.unitElapsedSec || 0;
+      const rem = target - used;
+      const ok = rem >= 0;
+      elPace.className = "timer-pill " + (ok ? "pace-ok" : "pace-over");
+      elPace.innerHTML = `<span class="text-xs-min">${ok ? "Cible :" : "Retard :"}</span><span>${ok ? "+" + fmtTime(rem) : fmtTime(rem)}</span>`;
+    }
+  }
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden && state.activeSession && state.activeSession.timerRunning && state.activeSession.mode !== "strict") {
+      pauseTimer("hidden");
+    }
+  });
+
+  /* ================== WEB SPEECH API (LISTENING) ================== */
+  function stopSpeech() {
+    if (audioPreTimer) { clearInterval(audioPreTimer); audioPreTimer = null; }
+    preReadSecLeft = 0;
+    try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
+    audioStatus = "";
+    const el = document.getElementById("audio-status-lbl");
+    if (el) el.textContent = "Arrêté";
+  }
+
+  function pickVoice(accentPref, gender) {
+    if (!window.speechSynthesis) return null;
+    const voices = window.speechSynthesis.getVoices() || [];
+    const en = voices.filter(v => (v.lang || "").toLowerCase().startsWith("en"));
+    if (!en.length) return null;
+    let pool = en;
+    if (accentPref && accentPref !== "auto") {
+      const matched = en.filter(v => (v.lang || "").toLowerCase().replace("_", "-") === accentPref.toLowerCase());
+      if (matched.length) pool = matched;
+    }
+    if (gender === "F") {
+      const fem = pool.find(v => /female|samantha|victoria|serena|karen|moira|kate|hazel|zira|google uk english female/i.test(v.name));
+      if (fem) return fem;
+    } else if (gender === "M") {
+      const mal = pool.find(v => /male|daniel|alex|fred|oliver|george|david|google uk english male|lee|tom/i.test(v.name));
+      if (mal) return mal;
+    }
+    return pool[0];
+  }
+
+  function normalizeAccent(a) {
+    if (state.lsAccent && state.lsAccent !== "auto") return state.lsAccent;
+    if (a === "UK") return "en-GB";
+    if (a === "AU") return "en-AU";
+    return "en-US";
+  }
+
+  function speakQueue(segments) {
+    stopSpeech();
+    if (!window.speechSynthesis || !(window.speechSynthesis.getVoices() || []).some(v => (v.lang || "").toLowerCase().startsWith("en"))) {
+      audioStatus = "fallback";
+      render();
+      return;
+    }
+    audioStatus = "playing";
+    const lbl = document.getElementById("audio-status-lbl");
+    if (lbl) lbl.textContent = "Lecture audio en cours…";
+    let idx = 0;
+    function next() {
+      if (audioStatus !== "playing") return;
+      if (idx >= segments.length) {
+        audioStatus = "";
+        const l2 = document.getElementById("audio-status-lbl");
+        if (l2) l2.textContent = "Lecture terminée";
+        return;
+      }
+      const seg = segments[idx++];
+      const u = new SpeechSynthesisUtterance(seg.text);
+      const lang = normalizeAccent(seg.accent || "US");
+      u.lang = lang;
+      const v = pickVoice(lang, seg.gender);
+      if (v) u.voice = v;
+      u.rate = state.lsRate || 1.0;
+      u.pitch = seg.gender === "F" ? 1.12 : (seg.gender === "M" ? 0.92 : 1.0);
+      u.onend = () => setTimeout(next, seg.pauseMs || 450);
+      u.onerror = () => setTimeout(next, 250);
+      window.speechSynthesis.speak(u);
+    }
+    next();
+  }
+
+  function playCurrentListeningUnit() {
+    const sess = state.activeSession;
+    if (!sess) return;
+    const u = sess.units[sess.unitIndex];
+    const run = () => {
+      if (u.kind === "ls_p1") {
+        const it = u.item;
+        const segs = [{ text: "Look at the picture.", accent: it.accent, pauseMs: 700 }];
+        it.statements.forEach((s, i) => segs.push({ text: `${LETTERS[i]}. ${s}`, accent: it.accent, pauseMs: 900 }));
+        speakQueue(segs);
+      } else if (u.kind === "ls_p2") {
+        const it = u.item;
+        const segs = [{ text: it.prompt, accent: it.accent, pauseMs: 900 }];
+        it.options.forEach((s, i) => segs.push({ text: `${LETTERS[i]}. ${s}`, accent: it.accent, pauseMs: 850 }));
+        speakQueue(segs);
+      } else if (u.kind === "ls_p3") {
+        const cv = u.item;
+        const spMap = {};
+        (cv.speakers || []).forEach(sp => { spMap[sp.name] = sp; });
+        const segs = cv.turns.map(t => {
+          const sp = spMap[t.speaker] || { gender: "M", accent: "US" };
+          return { text: t.text, gender: sp.gender, accent: sp.accent, pauseMs: 500 };
+        });
+        speakQueue(segs);
+      } else if (u.kind === "ls_p4") {
+        const tk = u.item;
+        const sp = tk.speaker || { gender: "M", accent: "US" };
+        speakQueue([{ text: tk.script, gender: sp.gender, accent: sp.accent, pauseMs: 400 }]);
+      }
+    };
+    if ((u.kind === "ls_p3" || u.kind === "ls_p4") && state.lsPreRead && preReadSecLeft === 0 && !audioPreTimer) {
+      stopSpeech();
+      preReadSecLeft = 10;
+      audioStatus = "preread";
+      render();
+      audioPreTimer = setInterval(() => {
+        preReadSecLeft -= 1;
+        const l = document.getElementById("audio-status-lbl");
+        if (preReadSecLeft <= 0) {
+          clearInterval(audioPreTimer);
+          audioPreTimer = null;
+          if (l) l.textContent = "Lecture audio en cours…";
+          run();
+        } else if (l) {
+          l.textContent = `Pré-lecture des questions : ${preReadSecLeft} s…`;
+        }
+      }, 1000);
+    } else {
+      run();
+    }
+  }
+
+  /* ================== SESSION BUILDERS ================== */
+  function buildUnitListFromPart(partName, items, startQNum, isSingleList) {
+    const units = [];
+    let qn = startQNum;
+    if (isSingleList) {
+      items.forEach(q => {
+        units.push({
+          kind: "single", part: partName, label: `${partName} · Q${qn}`,
+          qNumStart: qn, questions: [Object.assign({}, q, { qNum: qn })]
+        });
+        qn += 1;
+      });
+    } else {
+      items.forEach((p, idx) => {
+        const qs = p.questions.map(q => {
+          const item = Object.assign({}, q, { qNum: qn }); qn += 1; return item;
+        });
+        units.push({
+          kind: partName === "Part 6" ? "part6" : "reading",
+          part: partName,
+          setType: p.setType || (partName === "Part 8" ? (p.documents.length >= 3 ? "triple" : "double") : "single"),
+          passage: p, passageIndex: idx + 1,
+          label: `${partName} · ${p.documents ? (p.documents.length > 1 ? "Dossier " + (idx + 1) : "Texte " + (idx + 1)) : "Texte " + (idx + 1)}`,
+          qNumStart: qs[0].qNum, questions: qs
+        });
+      });
+    }
+    return { units, nextQNum: qn };
+  }
+
+  function launchSession(config) {
+    stopSpeech();
+    const totalQuestions = config.units.reduce((acc, u) => acc + u.questions.length, 0);
+    state.activeSession = {
+      setId: config.setId,
+      category: config.category,
+      title: config.title,
+      subtitle: config.subtitle || "",
+      mode: config.mode || "guided",
+      targetSec: config.targetSec || 0,
+      timeLimitSec: config.timeLimitSec || 0,
+      units: config.units,
+      totalQuestions,
+      unitIndex: 0,
+      answers: {},
+      validatedUnits: {},
+      elapsedSec: 0,
+      unitElapsedSec: 0,
+      timerRunning: false,
+      startedAt: new Date().toISOString()
+    };
+    state.summarySession = null;
+    strictShowNav = false;
+    pauseReason = null;
+    viewMode = "runner";
+    startTimer();
+    window.scrollTo(0, 0);
+    render();
+  }
+
+  async function startFocusSet(gid, setId) {
+    const d = await loadFile(focusFileFor(gid));
+    const s = (d[gid] || []).find(x => x.id === setId);
+    if (!s) return;
+    const { units } = buildUnitListFromPart("Part 5", s.questions, 1, true);
+    launchSession({
+      setId: s.id, category: "focus",
+      title: `Focus ${cache.lessonMap[gid].code} — ${s.title}`,
+      subtitle: `${cache.lessonMap[gid].title} · 10 questions`,
+      targetSec: 200, mode: "guided", units
+    });
+  }
+
+  async function startPracticeSet(tier, kind, setId) {
+    let s;
+    if (tier === "ets") {
+      const list = await loadFile(`ets_${kind.replace("part", "p")}.json`);
+      s = list.find(x => x.id === setId);
+    } else {
+      const fn = (kind === "part5" || kind === "part6") ? "practice_p5_p6.json" : "practice_p7_p8.json";
+      const obj = await loadFile(fn);
+      s = (obj[kind] || []).find(x => x.id === setId);
+    }
+    if (!s) return;
+    const pName = kind === "part5" ? "Part 5" : kind === "part6" ? "Part 6" : kind === "part7" ? "Part 7" : "Part 8";
+    const built = kind === "part5"
+      ? buildUnitListFromPart(pName, s.questions, 1, true)
+      : buildUnitListFromPart(pName, s.passages, 1, false);
+    const totalQ = built.units.reduce((a, u) => a + u.questions.length, 0);
+    launchSession({
+      setId: s.id, category: kind,
+      title: `${s.title} (${tier === "ets" ? "Standard ETS" : "Avancé V1"})`,
+      subtitle: s.subtitle,
+      targetSec: totalQ * TARGET_PER_Q[kind],
+      mode: "guided", units: built.units
+    });
+  }
+
+  async function startExam(tier, examId) {
+    const file = tier === "ets" ? examId.replace("exam_ets_", "exam_ets_") + ".json" : examId + ".json";
+    const ex = await loadFile(file);
+    if (!ex) return;
+    let qn = 101;
+    const b5 = buildUnitListFromPart("Part 5", ex.part5, qn, true); qn = b5.nextQNum;
+    const b6 = buildUnitListFromPart("Part 6", ex.part6, qn, false); qn = b6.nextQNum;
+    const b7 = buildUnitListFromPart("Part 7", ex.part7, qn, false); qn = b7.nextQNum;
+    const b8 = buildUnitListFromPart("Part 8", ex.part8, qn, false);
+    const mode = state.examMode === "strict" ? "strict" : "guided";
+    launchSession({
+      setId: ex.id, category: "exam",
+      title: `${ex.title} — ${mode === "strict" ? "Strict" : "Corrigé direct"}`,
+      subtitle: ex.subtitle, targetSec: EXAM_STRICT_LIMIT,
+      timeLimitSec: mode === "strict" ? EXAM_STRICT_LIMIT : 0,
+      mode, units: [...b5.units, ...b6.units, ...b7.units, ...b8.units]
+    });
+  }
+
+  async function startListeningPart(part) {
+    const ls = await loadFile("listening.json");
+    let units = [];
+    let qn = 1;
+    if (part === "part1") {
+      units = ls.part1.map(it => ({
+        kind: "ls_p1", part: "Part 1", label: `Listening P1 · Q${qn}`, item: it, qNumStart: qn,
+        questions: [{ id: it.id, qNum: qn++, prompt: "Select the statement that best describes the photograph.", options: it.statements, answer: it.answer, grammarId: "reading", subTopic: "read_detail", explanation: it.explanation }]
+      }));
+    } else if (part === "part2") {
+      units = ls.part2.map(it => ({
+        kind: "ls_p2", part: "Part 2", label: `Listening P2 · Q${qn}`, item: it, qNumStart: qn,
+        questions: [{ id: it.id, qNum: qn++, prompt: it.prompt, options: it.options, answer: it.answer, trapType: it.trapType, grammarId: "reading", subTopic: "read_infer", explanation: it.explanation }]
+      }));
+    } else if (part === "part3") {
+      units = ls.part3.map((cv, ci) => {
+        const qs = cv.questions.map(q => Object.assign({}, q, { qNum: qn++, grammarId: "reading", subTopic: "read_detail" }));
+        return { kind: "ls_p3", part: "Part 3", label: `Conversation ${ci + 1}/${ls.part3.length}`, item: cv, qNumStart: qs[0].qNum, questions: qs };
+      });
+    } else {
+      units = ls.part4.map((tk, ti) => {
+        const qs = tk.questions.map(q => Object.assign({}, q, { qNum: qn++, grammarId: "reading", subTopic: "read_detail" }));
+        return { kind: "ls_p4", part: "Part 4", label: `Exposé ${ti + 1}/${ls.part4.length}`, item: tk, qNumStart: qs[0].qNum, questions: qs };
+      });
+    }
+    const labelMap = { part1: "Part 1 — Photographies (10 Q)", part2: "Part 2 — Questions & Réponses (25 Q)", part3: "Part 3 — Conversations (30 Q)", part4: "Part 4 — Exposés & Annonces (30 Q)" };
+    launchSession({
+      setId: `listening_${part}`, category: "listening",
+      title: `Listening — ${labelMap[part]}`,
+      subtitle: "Audio via synthèse vocale navigateur (US / UK / AU) · Script dévoilé à la correction",
+      targetSec: units.reduce((a, u) => a + u.questions.length, 0) * 30,
+      mode: "guided", units
+    });
+  }
+
+  /* Adaptive Personalized 25-Q Generator */
+  async function startPersonalizedTest(cMode) {
+    await ensureAllReadingLoaded();
+    state.activeHints = {};
+    // Collect all grammar/short questions and reading passages
+    const shortPool = [];
+    const readingPool = [];
+    const addShort = (q, part) => {
+      if (q && q.prompt && q.options && q.options.length === 4) {
+        shortPool.push(Object.assign({}, q, { _part: part || "Part 5" }));
+      }
+    };
+    ["focus_01_04.json", "focus_05_08.json", "focus_09_12.json"].forEach(fn => {
+      const d = cache.files[fn] || {};
+      Object.values(d).forEach(sets => sets.forEach(s => s.questions.forEach(q => addShort(q, "Part 5"))));
+    });
+    (cache.files["ets_p5.json"] || []).forEach(s => s.questions.forEach(q => addShort(q, "Part 5")));
+    ((cache.files["practice_p5_p6.json"] || {}).part5 || []).forEach(s => s.questions.forEach(q => addShort(q, "Part 5")));
+    ["exam_ets_1.json", "exam_ets_2.json"].forEach(fn => {
+      const ex = cache.files[fn];
+      if (!ex) return;
+      ex.part5.forEach(q => addShort(q, "Part 5"));
+      ex.part7.forEach(p => readingPool.push({ kind: "reading", part: "Part 7", passage: p }));
+      ex.part8.forEach(p => readingPool.push({ kind: "reading", part: "Part 8", passage: p }));
+    });
+    (cache.files["ets_p7.json"] || []).forEach(s => s.passages.forEach(p => readingPool.push({ kind: "reading", part: "Part 7", passage: p })));
+    (cache.files["ets_p8.json"] || []).forEach(s => s.passages.forEach(p => readingPool.push({ kind: "reading", part: "Part 8", passage: p })));
+    ((cache.files["practice_p7_p8.json"] || {}).part7 || []).forEach(s => s.passages.forEach(p => readingPool.push({ kind: "reading", part: "Part 7", passage: p })));
+
+    // Build weakness priority map using Wilson lower bound + recent unresolved mistakes
+    const latestByQ = {};
+    (state.attempts || []).forEach(a => { latestByQ[a.qid] = a; });
+    const scoreSub = sid => {
+      const st = state.subTopicStats[sid];
+      if (!st || !st.total) return 0.55; // gently explore unseen subtopics
+      const ci = wilsonCI(st.correct, st.total);
+      return ci.lo / 100;
+    };
+
+    // Deduplicate shortPool by id
+    const seenIds = new Set();
+    const uniqShort = shortPool.filter(q => { if (seenIds.has(q.id)) return false; seenIds.add(q.id); return true; });
+    uniqShort.sort((a, b) => {
+      const aErr = latestByQ[a.id] && !latestByQ[a.id].ok ? -1 : 0;
+      const bErr = latestByQ[b.id] && !latestByQ[b.id].ok ? -1 : 0;
+      if (aErr !== bErr) return aErr - bErr;
+      const sA = scoreSub(a.subTopic) + (Math.random() * 0.12);
+      const sB = scoreSub(b.subTopic) + (Math.random() * 0.12);
+      return sA - sB;
+    });
+
+    const readingWeak = sid => scoreSub(sid);
+    readingPool.sort((a, b) => {
+      const avgA = a.passage.questions.reduce((acc, q) => acc + (latestByQ[q.id] && !latestByQ[q.id].ok ? -0.5 : readingWeak(q.subTopic)), 0) / a.passage.questions.length;
+      const avgB = b.passage.questions.reduce((acc, q) => acc + (latestByQ[q.id] && !latestByQ[q.id].ok ? -0.5 : readingWeak(q.subTopic)), 0) / b.passage.questions.length;
+      return (avgA + Math.random() * 0.15) - (avgB + Math.random() * 0.15);
+    });
+
+    const units = [];
+    let qn = 1;
+    let totalQ = 0;
+
+    if (cMode === "grammar") {
+      uniqShort.slice(0, 25).forEach(q => {
+        units.push({ kind: "single", part: "Personnalisé", label: `Adaptatif · Q${qn}`, qNumStart: qn, isCustom: true, questions: [Object.assign({}, q, { qNum: qn++ })] });
+      });
+    } else if (cMode === "reading") {
+      for (const item of readingPool) {
+        if (totalQ >= 25) break;
+        const p = item.passage;
+        if (totalQ + p.questions.length > 27 && totalQ >= 22) continue;
+        const qs = p.questions.map(q => Object.assign({}, q, { qNum: qn++ }));
+        units.push({ kind: "reading", part: item.part, setType: p.documents.length > 1 ? (p.documents.length >= 3 ? "triple" : "double") : "single", passage: p, label: `Adaptatif ${item.part}`, qNumStart: qs[0].qNum, isCustom: true, questions: qs });
+        totalQ += qs.length;
+      }
+    } else {
+      // Mixed: ~16 short grammar/vocab + ~9 reading questions
+      uniqShort.slice(0, 16).forEach(q => {
+        units.push({ kind: "single", part: "Part 5", label: `Adaptatif P5 · Q${qn}`, qNumStart: qn, isCustom: true, questions: [Object.assign({}, q, { qNum: qn++ })] });
+        totalQ += 1;
+      });
+      for (const item of readingPool) {
+        if (totalQ >= 25) break;
+        const p = item.passage;
+        if (p.documents.length > 1 && totalQ < 20) {
+          const qs = p.questions.map(q => Object.assign({}, q, { qNum: qn++ }));
+          units.push({ kind: "reading", part: item.part, setType: p.documents.length >= 3 ? "triple" : "double", passage: p, label: `Adaptatif ${item.part}`, qNumStart: qs[0].qNum, isCustom: true, questions: qs });
+          totalQ += qs.length;
+        } else if (p.documents.length === 1 && totalQ + p.questions.length <= 26) {
+          const qs = p.questions.map(q => Object.assign({}, q, { qNum: qn++ }));
+          units.push({ kind: "reading", part: item.part, setType: "single", passage: p, label: `Adaptatif ${item.part}`, qNumStart: qs[0].qNum, isCustom: true, questions: qs });
+          totalQ += qs.length;
+        }
+      }
+    }
+
+    const label = cMode === "grammar" ? "Grammaire & Vocabulaire" : cMode === "reading" ? "Textes & Compréhension" : "Mixte";
+    launchSession({
+      setId: `custom_${cMode}_${Date.now()}`,
+      category: "custom",
+      title: `Test personnalisé — ${label}`,
+      subtitle: "Construit sur vos erreurs récentes et sous-notions faibles · Indices « Coup de pouce » disponibles",
+      targetSec: units.reduce((a, u) => a + u.questions.length, 0) * 35,
+      mode: "guided", units
+    });
+  }
+
+  function finishSession() {
+    const sess = state.activeSession;
+    if (!sess) return;
+    stopSpeech();
+    pauseTimer(null);
+    let score = 0;
+    const byPart = {}, bySub = {};
+    const items = [];
+    const nowTs = Date.now();
+    const avgSecPerQ = sess.totalQuestions ? sess.elapsedSec / sess.totalQuestions : 0;
+
+    sess.units.forEach(u => {
+      u.questions.forEach(q => {
+        const chosen = sess.answers[q.id];
+        const ok = chosen === q.answer;
+        if (ok) score += 1;
+        if (!byPart[u.part]) byPart[u.part] = { correct: 0, total: 0 };
+        byPart[u.part].total += 1;
+        if (ok) byPart[u.part].correct += 1;
+
+        const sid = q.subTopic || (q.grammarId === "vocab" ? "vocab_biz" : q.grammarId === "reading" ? "read_detail" : null);
+        if (sess.category === "listening") {
+          const lk = u.kind.replace("ls_", "");
+          if (!state.listeningStats[lk]) state.listeningStats[lk] = { correct: 0, total: 0 };
+          state.listeningStats[lk].total += 1;
+          if (ok) state.listeningStats[lk].correct += 1;
+        } else {
+          if (q.grammarId) {
+            if (!state.grammarStats[q.grammarId]) state.grammarStats[q.grammarId] = { correct: 0, total: 0 };
+            state.grammarStats[q.grammarId].total += 1;
+            if (ok) state.grammarStats[q.grammarId].correct += 1;
+          }
+          if (sid) {
+            if (!bySub[sid]) bySub[sid] = { correct: 0, total: 0 };
+            bySub[sid].total += 1;
+            if (ok) bySub[sid].correct += 1;
+            if (!state.subTopicStats[sid]) state.subTopicStats[sid] = { correct: 0, total: 0, wrongStreak: 0 };
+            state.subTopicStats[sid].total += 1;
+            if (ok) { state.subTopicStats[sid].correct += 1; state.subTopicStats[sid].wrongStreak = 0; }
+            else { state.subTopicStats[sid].wrongStreak = (state.subTopicStats[sid].wrongStreak || 0) + 1; }
+          }
+        }
+
+        state.attempts.push({
+          ts: nowTs, qid: q.id, setId: sess.setId, category: sess.category, part: u.part,
+          grammarId: q.grammarId || "reading", subTopic: sid || "vocab_biz", ok, sec: +avgSecPerQ.toFixed(1)
+        });
+        items.push({ unit: u, q, chosen, ok });
+      });
+    });
+
+    const total = sess.totalQuestions;
+    const pct = total ? Math.round((100 * score) / total) : 0;
+    const activeSec = Math.round(sess.elapsedSec);
+    const estScore = estimateSectionScore(pct);
+    const targetAvgQ = TARGET_PER_Q[sess.category] || 45;
+
+    const record = {
+      id: "hist_" + Date.now(), setId: sess.setId, category: sess.category,
+      title: sess.title, mode: sess.mode, score, total, pct, activeSec,
+      avgSec: total ? +(activeSec / total).toFixed(1) : 0, targetAvgQ,
+      estScore, completedAt: new Date().toISOString()
+    };
+    state.history.unshift(record);
+    if (state.history.length > 300) state.history = state.history.slice(0, 300);
+
+    if (sess.category !== "custom") {
+      const prev = state.bestBySet[sess.setId];
+      if (!prev || pct > prev.pct || (pct === prev.pct && activeSec < prev.activeSec)) {
+        state.bestBySet[sess.setId] = { score, total, pct, activeSec, estReading: estScore, date: record.completedAt };
+      }
+    }
+
+    // Weakest 2-3 subtopics for targeted mini-lesson in Summary
+    const weakSubs = Object.entries(bySub)
+      .filter(([, v]) => v.correct < v.total)
+      .map(([sid, v]) => ({ sid, correct: v.correct, total: v.total, pct: Math.round((100 * v.correct) / v.total) }))
+      .sort((a, b) => a.pct - b.pct || (b.total - b.correct) - (a.total - a.correct))
+      .slice(0, 3);
+
+    state.summarySession = { record, byPart, bySub, weakSubs, items };
+    state.summaryFilter = "all";
+    state.activeSession = null;
+    saveState();
+    viewMode = "summary";
+    window.scrollTo(0, 0);
+    render();
+  }
+
+  /* ================== CHARTS & RENDERERS ================== */
+  function renderEvolutionSVG(scope) {
+    const filtered = (state.attempts || []).filter(a => {
+      if (a.category === "listening") return false;
+      if (scope === "global") return true;
+      if (/^g\d\d$/.test(scope)) return a.grammarId === scope;
+      return a.subTopic === scope;
+    });
+    if (filtered.length < 2) {
+      return `<p class="muted" style="margin:12px 0">Pas encore assez de réponses horodatées pour tracer une courbe (${filtered.length} réponse(s)). Terminez une série ou un examen pour alimenter l'évolution et l'intervalle de confiance.</p>`;
+    }
+    const bucketSize = filtered.length > 60 ? Math.ceil(filtered.length / 12) : Math.max(2, Math.ceil(filtered.length / 8));
+    const pts = [];
+    let cumOk = 0, cumN = 0;
+    for (let i = 0; i < filtered.length; i++) {
+      cumN += 1; if (filtered[i].ok) cumOk += 1;
+      if ((i + 1) % bucketSize === 0 || i === filtered.length - 1) {
+        const ci = wilsonCI(cumOk, cumN);
+        pts.push({ n: cumN, pct: ci.pct, lo: ci.lo, hi: ci.hi });
+      }
+    }
+    const W = 680, H = 225, padL = 46, padR = 20, padT = 18, padB = 34;
+    const iw = W - padL - padR, ih = H - padT - padB;
+    const xPos = i => padL + (pts.length > 1 ? (i / (pts.length - 1)) * iw : iw / 2);
+    const yPos = v => padT + ih - (v / 100) * ih;
+
+    let grid = "";
+    [0, 25, 50, 75, 100].forEach(v => {
+      const y = yPos(v);
+      grid += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="var(--line)" stroke-width="1" />`;
+      grid += `<text x="${padL - 7}" y="${y + 4}" text-anchor="end" font-size="12" fill="var(--muted)">${v}%</text>`;
+    });
+    // Target 80% line (785+ benchmark)
+    const y80 = yPos(80);
+    grid += `<line x1="${padL}" y1="${y80}" x2="${W - padR}" y2="${y80}" stroke="var(--ok)" stroke-width="1" stroke-dasharray="4 3" />`;
+    grid += `<text x="${W - padR}" y="${y80 - 4}" text-anchor="end" font-size="12" fill="var(--ok)">Cible 80%</text>`;
+
+    // Confidence band polygon
+    const upper = pts.map((p, i) => `${xPos(i).toFixed(1)},${yPos(p.hi).toFixed(1)}`).join(" ");
+    const lower = pts.slice().reverse().map((p, i) => `${xPos(pts.length - 1 - i).toFixed(1)},${yPos(p.lo).toFixed(1)}`).join(" ");
+    const band = `<polygon points="${upper} ${lower}" fill="var(--brand)" opacity="0.14" />`;
+    const lineD = pts.map((p, i) => `${i === 0 ? "M" : "L"}${xPos(i).toFixed(1)},${yPos(p.pct).toFixed(1)}`).join(" ");
+    const dots = pts.map((p, i) => `
+      <circle cx="${xPos(i).toFixed(1)}" cy="${yPos(p.pct).toFixed(1)}" r="4" fill="var(--brand)" />
+      <text x="${xPos(i).toFixed(1)}" y="${H - 12}" text-anchor="middle" font-size="12" fill="var(--muted)">n=${p.n}</text>
+    `).join("");
+    const last = pts[pts.length - 1];
+    return `
+      <div class="row-between" style="margin-bottom:6px">
+        <span class="text-xs-min muted">Réussite cumulée avec <strong>bande d'intervalle de confiance de Wilson à 95 %</strong></span>
+        <span class="badge badge-brand tabular">Actuel : ${last.pct} % · IC 95 % [${last.lo}–${last.hi} %] (n=${last.n})</span>
+      </div>
+      <div style="overflow-x:auto">
+        <svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:${W}px;height:auto;display:block" role="img" aria-label="Courbe d'évolution">
+          ${grid}${band}
+          <path d="${lineD}" fill="none" stroke="var(--brand)" stroke-width="2.5" />
+          ${dots}
+        </svg>
+      </div>`;
+  }
+
+  function renderChartSVG(chart) {
+    if (!chart || !chart.labels || !chart.values || !chart.labels.length) return "";
+    const labels = chart.labels, values = chart.values.map(Number);
+    const maxVal = Math.max(1, ...values);
+    const stepBase = maxVal >= 100 ? 25 : maxVal >= 20 ? 10 : 5;
+    const niceMax = Math.ceil(maxVal / stepBase) * stepBase || maxVal;
+    const W = 540, H = 220, padL = 52, padR = 18, padT = 22, padB = 46;
+    const iw = W - padL - padR, ih = H - padT - padB, n = labels.length;
+    let grid = "";
+    for (let i = 0; i <= 4; i++) {
+      const val = Math.round((niceMax * i) / 4);
+      const y = padT + ih - (i / 4) * ih;
+      grid += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="var(--line)" stroke-width="1" />`;
+      grid += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="12" fill="var(--muted)">${val}</text>`;
+    }
+    let body = "";
+    if (chart.type === "line") {
+      const step = n > 1 ? iw / (n - 1) : 0;
+      const pts = values.map((v, i) => ({ x: padL + (n > 1 ? i * step : iw / 2), y: padT + ih - (v / niceMax) * ih, v, lbl: labels[i] }));
+      body += `<path d="${pts.map((p, i) => `${i === 0 ? "M" : "L"}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ")}" fill="none" stroke="var(--brand)" stroke-width="2.5" />`;
+      pts.forEach(p => {
+        const sLbl = String(p.lbl).length > 10 ? String(p.lbl).slice(0, 9) + "…" : p.lbl;
+        body += `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4" fill="var(--brand)" />`;
+        body += `<text x="${p.x.toFixed(1)}" y="${(p.y - 9).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">${p.v}</text>`;
+        body += `<text x="${p.x.toFixed(1)}" y="${H - 18}" text-anchor="middle" font-size="12" fill="var(--muted)">${esc(sLbl)}</text>`;
+      });
+    } else {
+      const slot = iw / n, bw = Math.min(54, Math.max(18, slot * 0.62));
+      values.forEach((v, i) => {
+        const cx = padL + slot * i + slot / 2, bh = (v / niceMax) * ih, y = padT + ih - bh;
+        const sLbl = String(labels[i]).length > 10 ? String(labels[i]).slice(0, 9) + "…" : labels[i];
+        body += `<rect x="${(cx - bw / 2).toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="2" fill="var(--brand)" opacity="0.88" />`;
+        body += `<text x="${cx.toFixed(1)}" y="${(y - 6).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">${v}</text>`;
+        body += `<text x="${cx.toFixed(1)}" y="${H - 18}" text-anchor="middle" font-size="12" fill="var(--muted)">${esc(sLbl)}</text>`;
+      });
+    }
+    return `<div class="chart-box"><p class="chart-title">${esc(chart.title || "Graphique")}${chart.unit ? ` (${esc(chart.unit)})` : ""}</p><div style="overflow-x:auto"><svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:${W}px;height:auto;display:block">${grid}<line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT+ih}" stroke="var(--line-strong)" /><line x1="${padL}" y1="${padT+ih}" x2="${W-padR}" y2="${padT+ih}" stroke="var(--line-strong)" />${body}</svg></div></div>`;
+  }
+
+  function renderMeta(meta) {
+    if (!meta) return "";
+    const parts = String(meta).split("|").map(s => s.trim()).filter(Boolean);
+    if (!parts.some(p => p.includes(":"))) return `<div class="doc-meta-grid">${esc(meta)}</div>`;
+    return `<div class="doc-meta-grid">${parts.map(p => {
+      const idx = p.indexOf(":");
+      if (idx > 0 && idx < 22) return `<div class="doc-meta-row"><span class="doc-meta-key">${esc(p.slice(0, idx + 1))}</span><span>${esc(p.slice(idx + 1).trim())}</span></div>`;
+      return `<div>${esc(p)}</div>`;
+    }).join("")}</div>`;
+  }
+
+  function inferDocStyle(doc) {
+    if (doc.style) return doc.style;
+    const t = (doc.docType || "").toLowerCase();
+    if (doc.chat && doc.chat.length) return "phone";
+    if (t.includes("email") || t.includes("e-mail")) return "email";
+    if (t.includes("article")) return "article";
+    if (t.includes("notice")) return "notice";
+    if (t.includes("web") || t.includes("online")) return "browser";
+    return "default";
+  }
+
+  function renderDocumentCard(doc, idx, totalDocs) {
+    const style = inferDocStyle(doc);
+    const src = doc.imageId ? imgUrl(doc.imageId) : "";
+    const photoHtml = src ? `<figure class="doc-photo-fig"><img src="${src}" alt="${esc(doc.imageCaption || doc.title)}" />${doc.imageCaption ? `<figcaption>${esc(doc.imageCaption)}</figcaption>` : ""}</figure>` : "";
+    const bodyHtml = doc.body ? String(doc.body).split(/\n\s*\n/).map(p => `<p class="doc-body-p">${esc(p.trim())}</p>`).join("") : "";
+    const tableHtml = doc.table && doc.table.headers && doc.table.rows
+      ? `<div class="doc-table-wrap"><table><thead><tr>${doc.table.headers.map(h => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${doc.table.rows.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>` : "";
+    const chatHtml = Array.isArray(doc.chat) && doc.chat.length
+      ? `<div class="chat-thread">${doc.chat.map(m => `<div class="chat-msg"><div class="chat-msg-head"><span class="chat-msg-sender">${esc(m.sender)}</span><span class="chat-msg-time">${esc(m.time || "")}</span></div><div>${esc(m.text)}</div></div>`).join("")}</div>` : "";
+    const chartHtml = doc.chart ? renderChartSVG(doc.chart) : "";
+    const lbl = doc.label || (totalDocs > 1 ? `Document ${idx + 1}` : doc.docType);
+
+    if (style === "phone") {
+      return `
+        <article class="doc-card doc-style-phone" id="doc-anchor-${idx}">
+          <div class="phone-notch"><span>${esc(lbl)} · Messages</span><span class="tabular">•••</span></div>
+          <div class="doc-card-body">
+            <div style="font-size:12px;font-weight:700;color:var(--muted);margin-bottom:8px">${esc(doc.title)}</div>
+            ${photoHtml}${bodyHtml}${chatHtml}${tableHtml}${chartHtml}
+          </div>
+          <div class="phone-footer"><div class="phone-input-fake"></div><div class="phone-send-fake">Send</div></div>
+        </article>`;
+    }
+
+    if (style === "browser" || style === "cart") {
+      let url = "https://www.company-example.com";
+      const mUrl = String(doc.meta || "").match(/(?:https?:\/\/|www\.)\S+/i);
+      if (mUrl) url = mUrl[0].replace(/[|,]+$/, "");
+      return `
+        <article class="doc-card doc-style-${style}" id="doc-anchor-${idx}">
+          <div class="browser-chrome">
+            <span class="badge">${esc(lbl)}</span>
+            <span class="browser-url">${esc(url)}</span>
+          </div>
+          <div class="doc-card-body">
+            <h3 style="margin:0 0 8px 0;font-size:16px;font-weight:700;text-align:center">${esc(doc.title)}</h3>
+            ${doc.meta && !mUrl ? renderMeta(doc.meta) : ""}
+            ${photoHtml}${bodyHtml}${chatHtml}${tableHtml}${chartHtml}
+            ${style === "cart" ? `<div class="cart-cta"><span class="cart-cta-btn">Proceed to Checkout</span></div>` : ""}
+          </div>
+        </article>`;
+    }
+
+    if (style === "pinned") {
+      return `
+        <article class="doc-card doc-style-pinned" id="doc-anchor-${idx}">
+          <div class="doc-pin-bar"><span class="doc-pin-dot" aria-hidden="true"></span></div>
+          <div class="doc-card-body">
+            <div class="row-between" style="margin-bottom:8px">
+              <span class="badge">${esc(lbl)} · ${esc(doc.docType)}</span>
+              ${doc.meta ? `<span class="text-xs-min muted">${esc(doc.meta)}</span>` : ""}
+            </div>
+            <h3 style="margin:0 0 8px 0;font-size:15px;font-weight:700">${esc(doc.title)}</h3>
+            ${photoHtml}${bodyHtml}${tableHtml}${chartHtml}
+          </div>
+        </article>`;
+    }
+
+    return `
+      <article class="doc-card doc-style-${style}" id="doc-anchor-${idx}">
+        <div class="doc-card-head">
+          <div class="row-wrap"><span class="badge badge-brand">${esc(lbl)}</span><span class="badge">${esc(doc.docType)}</span></div>
+          <strong style="font-size:13px">${esc(doc.title)}</strong>
+        </div>
+        <div class="doc-card-body">
+          ${renderMeta(doc.meta)}${photoHtml}${bodyHtml}${chatHtml}${tableHtml}${chartHtml}
+        </div>
+      </article>`;
+  }
+
+  function formatPromptWithBlank(prompt, solvedText) {
+    const safe = esc(prompt);
+    const re = /_{3,}/;
+    if (!re.test(safe)) return safe;
+    if (solvedText != null) return safe.replace(re, `<span class="hl-ok">${esc(solvedText)}</span>`);
+    return safe.replace(re, `<span class="blank-slot">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>`);
+  }
+
+  function renderPart6Body(unit, sess) {
+    const isValidated = !!sess.validatedUnits[sess.unitIndex] && sess.mode !== "strict";
+    let html = esc(unit.passage.body);
+    unit.questions.forEach((q, idx) => {
+      const n = q.blankNum || (idx + 1);
+      const token = `___(${n})___`;
+      const chosen = sess.answers[q.id];
+      let pill;
+      if (isValidated) {
+        const ok = chosen === q.answer;
+        const txt = q.options[q.answer];
+        pill = `<span class="blank-pill ${ok ? "ok" : "bad"}" title="${esc(txt)}">${esc(txt.length > 36 ? `[${n}] ${txt.slice(0, 34)}…` : `[${n}] ${txt}`)}</span>`;
+      } else if (chosen != null) {
+        const txt = q.options[chosen];
+        pill = `<span class="blank-pill" title="${esc(txt)}">${esc(txt.length > 28 ? `[${n}] ${txt.slice(0, 26)}…` : `[${n}] ${txt}`)}</span>`;
+      } else {
+        pill = `<span class="blank-pill">[${n}]</span>`;
+      }
+      html = html.split(token).join(pill);
+    });
+    return html.split(/\n\s*\n/).map(p => `<p class="doc-body-p">${p.trim()}</p>`).join("");
+  }
+
+  /* ================== HEADER & MAIN TABS ================== */
+  function renderHeader() {
+    const tabs = [
+      { id: "dashboard", label: "Tableau de bord", count: "" },
+      { id: "lessons", label: "Fiches de cours", count: cache.lessons.length || 12 },
+      { id: "focus", label: "Focus", count: "60" },
+      { id: "practice", label: "Entraînement", count: "ETS/V1" },
+      { id: "exams", label: "Examens Blancs", count: "10" },
+      { id: "custom", label: "Personnalisé", count: "25 Q" },
+      { id: "listening", label: "Listening", count: "95 Q" },
+      { id: "tips", label: "Conseils", count: "" }
+    ];
+    return `
+      <header class="site-header">
+        <div class="official-stripe"></div>
+        <div class="header-inner">
+          <div class="header-top">
+            <div class="brand-block">
+              <div class="brand-seal" aria-hidden="true">T2</div>
+              <div>
+                <h1 class="brand-title">Préparation TOEIC® V2 — Reading &amp; Listening</h1>
+                <p class="brand-sub">Standard ETS (Form ST-05) · Avancé V1 · Tests adaptatifs · ${MODE === "site" ? "Prêt GitHub Pages" : "Fichier autonome hors-ligne"}</p>
+              </div>
+            </div>
+            <div class="row-wrap">
+              <label class="text-xs-min muted" for="theme-select">Affichage</label>
+              <select id="theme-select" class="select" data-action="theme">
+                <option value="auto" ${state.theme === "auto" ? "selected" : ""}>Thème : Auto</option>
+                <option value="light" ${state.theme === "light" ? "selected" : ""}>Papier clair</option>
+                <option value="dark" ${state.theme === "dark" ? "selected" : ""}>Sombre</option>
+              </select>
+            </div>
+          </div>
+          <nav class="nav-tabs" role="tablist">
+            ${tabs.map(t => `
+              <button class="nav-tab ${state.activeTab === t.id ? "active" : ""}" role="tab" aria-selected="${state.activeTab === t.id}" data-action="tab" data-tab="${t.id}">
+                <span>${t.label}</span>
+                ${t.count ? `<span class="nav-count tabular">${t.count}</span>` : ""}
+              </button>`).join("")}
+          </nav>
+        </div>
+      </header>`;
+  }
+
+  function avgSpeedFor(categories) {
+    let sec = 0, n = 0;
+    (state.history || []).forEach(h => {
+      if (categories.includes(h.category)) { sec += h.activeSec; n += h.total; }
+    });
+    return n ? { avg: +(sec / n).toFixed(1), n } : null;
+  }
+
+  function renderDashboard() {
+    const rTotal = Object.values(state.grammarStats).reduce((a, b) => a + b.total, 0);
+    const rOk = Object.values(state.grammarStats).reduce((a, b) => a + b.correct, 0);
+    const rCI = wilsonCI(rOk, rTotal);
+    const lTotal = Object.values(state.listeningStats).reduce((a, b) => a + b.total, 0);
+    const lOk = Object.values(state.listeningStats).reduce((a, b) => a + b.correct, 0);
+    const lCI = wilsonCI(lOk, lTotal);
+
+    const spP5 = avgSpeedFor(["focus", "part5"]);
+    const spP6 = avgSpeedFor(["part6"]);
+    const spP7 = avgSpeedFor(["part7"]);
+    const spP8 = avgSpeedFor(["part8"]);
+
+    const examRecs = state.history.filter(h => h.category === "exam");
+    const bestExam = examRecs.reduce((b, r) => (!b || r.estScore > b.estScore ? r : b), null);
+    const estRead = bestExam ? bestExam.estScore : (rTotal >= 20 ? estimateSectionScore(rCI.pct) : null);
+    const estList = lTotal >= 15 ? estimateSectionScore(lCI.pct) : null;
+    const estTotal = estRead != null && estList != null ? estRead + estList : null;
+
+    const resumeHtml = state.activeSession ? `
+      <div class="notice-bar">
+        <div><strong>Session en cours :</strong> ${esc(state.activeSession.title)} <span class="muted">· ${Object.keys(state.activeSession.answers).length}/${state.activeSession.totalQuestions} Q · Temps actif ${fmtTime(state.activeSession.elapsedSec)}</span></div>
+        <div class="row-wrap">
+          <button class="btn btn-primary btn-sm" data-action="resume">Reprendre</button>
+          <button class="btn btn-sm" data-action="discard">Abandonner</button>
+        </div>
+      </div>` : "";
+
+    const scopeOptions = [
+      `<option value="global" ${state.chartScope === "global" ? "selected" : ""}>Vue globale Reading</option>`,
+      ...cache.lessons.map(l => `<option value="${l.id}" ${state.chartScope === l.id ? "selected" : ""}>${l.code} — ${esc(l.title)}</option>`),
+      ...cache.subtopics.map(s => `<option value="${s.id}" ${state.chartScope === s.id ? "selected" : ""}>↳ ${esc(s.label)} (${grammarShort(s.grammarId)})</option>`)
+    ].join("");
+
+    const filteredHist = state.history.filter(h => state.historyFilter === "all" || h.category === state.historyFilter);
+
+    return `
+      <div class="stack-md">
+        ${resumeHtml}
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <p class="kpi-label">Reading (réussite &amp; IC 95 %)</p>
+            <p class="kpi-value">${rCI ? rCI.pct + " %" : "—"}</p>
+            <div class="kpi-meta">${rCI ? `IC [${rCI.lo}–${rCI.hi} %] · ${rOk}/${rTotal} Q` : "Aucune réponse enregistrée"}</div>
+          </div>
+          <div class="kpi-card">
+            <p class="kpi-label">Listening (réussite &amp; IC 95 %)</p>
+            <p class="kpi-value">${lCI ? lCI.pct + " %" : "—"}</p>
+            <div class="kpi-meta">${lCI ? `IC [${lCI.lo}–${lCI.hi} %] · ${lOk}/${lTotal} Q` : "Onglet Listening disponible (95 Q)"}</div>
+          </div>
+          <div class="kpi-card">
+            <p class="kpi-label">Estimation Reading / Total</p>
+            <p class="kpi-value">${estTotal != null ? estTotal + " / 990" : (estRead != null ? estRead + " / 495" : "—")}</p>
+            <div class="kpi-meta">${estTotal != null ? `L: ~${estList} + R: ~${estRead} (cible 785+)` : "Repère Reading : ~400/495 pour 785+"}</div>
+          </div>
+          <div class="kpi-card">
+            <p class="kpi-label">Cadence moyenne / Q</p>
+            <p class="kpi-value" style="font-size:15px;line-height:1.55">
+              P5 : ${spP5 ? `<span style="color:${spP5.avg <= 20 ? "var(--ok)" : "var(--bad)"}">${spP5.avg}s</span>` : "—"} <span class="muted text-xs-min">(≤20s)</span> ·
+              P6 : ${spP6 ? `<span style="color:${spP6.avg <= 30 ? "var(--ok)" : "var(--bad)"}">${spP6.avg}s</span>` : "—"} <span class="muted text-xs-min">(≤30s)</span><br/>
+              P7 : ${spP7 ? `<span style="color:${spP7.avg <= 55 ? "var(--ok)" : "var(--bad)"}">${spP7.avg}s</span>` : "—"} <span class="muted text-xs-min">(≤55s)</span> ·
+              P8 : ${spP8 ? `<span style="color:${spP8.avg <= 72 ? "var(--ok)" : "var(--bad)"}">${spP8.avg}s</span>` : "—"} <span class="muted text-xs-min">(≤72s)</span>
+            </p>
+            <div class="kpi-meta">Hors temps de lecture des corrections</div>
+          </div>
+        </div>
+
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <h2 class="section-title">Évolution dans le temps &amp; Intervalle de confiance</h2>
+              <p class="brand-sub">Choisissez la vue globale, un thème ou une sous-notion précise pour suivre vos progrès et la marge d'erreur.</p>
+            </div>
+            <select class="select" data-action="chart-scope" aria-label="Périmètre de la courbe" style="max-width:340px">${scopeOptions}</select>
+          </div>
+          ${renderEvolutionSVG(state.chartScope)}
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <h2 class="section-title">Maîtrise par thème &amp; sous-notions (détection d'hétérogénéité)</h2>
+              <p class="brand-sub">Cliquez sur « Sous-notions » pour séparer par exemple les conditionnels du subjonctif dans G08.</p>
+            </div>
+            <button class="btn btn-primary btn-sm" data-action="tab" data-tab="custom">Lancer un test personnalisé (25 Q)</button>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr><th>Code</th><th>Thème / Sous-notion</th><th>Score &amp; IC 95 %</th><th>Fiabilité</th><th>Statut</th><th>Actions</th></tr>
+              </thead>
+              <tbody>
+                ${cache.lessons.map(l => {
+                  const st = state.grammarStats[l.id] || { correct: 0, total: 0 };
+                  const ci = wilsonCI(st.correct, st.total);
+                  const het = getHeterogeneity(l.id);
+                  const expanded = !!state.expandedTopics[l.id] || !!het;
+                  const subs = cache.subtopics.filter(s => s.grammarId === l.id);
+                  const parentRow = `
+                    <tr>
+                      <td class="mono" style="font-weight:700;color:var(--brand)">${l.code}</td>
+                      <td><strong>${esc(l.title)}</strong></td>
+                      <td class="tabular" style="white-space:nowrap">${ci ? `<strong>${ci.pct} %</strong> <span class="muted">[${ci.lo}–${ci.hi} %]</span>` : `<span class="muted">—</span>`}</td>
+                      <td class="tabular">${ci ? `${st.total} Q · ${reliabilityLabel(st.total)}` : "0 Q"}</td>
+                      <td>${het ? `<span class="badge badge-warn">Acquisition hétérogène (Δ${het.spread}%)</span>` : (ci ? (ci.lo >= 75 ? `<span class="badge badge-ok">Acquis</span>` : (ci.pct >= 65 ? `<span class="badge">En cours</span>` : `<span class="badge badge-bad">À consolider</span>`)) : `<span class="badge">À évaluer</span>`)}</td>
+                      <td style="white-space:nowrap"><div class="row-wrap">
+                        <button class="btn btn-xs" data-action="toggle-topic" data-topic="${l.id}">${expanded ? "Masquer" : "Sous-notions"} (${subs.length})</button>
+                        <button class="btn btn-xs" data-action="goto-lesson" data-lesson="${l.id}">Cours</button>
+                        <button class="btn btn-xs" data-action="goto-focus" data-topic="${l.id}">Focus</button>
+                      </div></td>
+                    </tr>`;
+                  const subRows = expanded ? subs.map(s => {
+                    const sst = state.subTopicStats[s.id] || { correct: 0, total: 0 };
+                    const sci = wilsonCI(sst.correct, sst.total);
+                    return `
+                      <tr class="subtopic-row">
+                        <td class="mono muted">↳</td>
+                        <td>${esc(s.label)}</td>
+                        <td class="tabular">${sci ? `<strong>${sci.pct} %</strong> <span class="muted">[${sci.lo}–${sci.hi} %]</span>` : `<span class="muted">Non évalué</span>`}</td>
+                        <td class="tabular">${sst.total} Q</td>
+                        <td>${sci ? (sci.lo >= 75 ? `<span class="badge badge-ok">Solide</span>` : (sci.pct < 60 ? `<span class="badge badge-bad">Faible</span>` : `<span class="badge">Moyen</span>`)) : ""}</td>
+                        <td><button class="btn btn-xs" data-action="chart-sub" data-scope="${s.id}">Courbe</button></td>
+                      </tr>`;
+                  }).join("") : "";
+                  return parentRow + subRows;
+                }).join("")}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <h2 class="section-title">Historique des sessions</h2>
+            <select class="select" data-action="history-filter">
+              <option value="all" ${state.historyFilter === "all" ? "selected" : ""}>Toutes</option>
+              <option value="exam" ${state.historyFilter === "exam" ? "selected" : ""}>Examens Blancs</option>
+              <option value="custom" ${state.historyFilter === "custom" ? "selected" : ""}>Personnalisés</option>
+              <option value="focus" ${state.historyFilter === "focus" ? "selected" : ""}>Focus</option>
+              <option value="part5" ${state.historyFilter === "part5" ? "selected" : ""}>Part 5</option>
+              <option value="part6" ${state.historyFilter === "part6" ? "selected" : ""}>Part 6</option>
+              <option value="part7" ${state.historyFilter === "part7" ? "selected" : ""}>Part 7</option>
+              <option value="part8" ${state.historyFilter === "part8" ? "selected" : ""}>Part 8</option>
+              <option value="listening" ${state.historyFilter === "listening" ? "selected" : ""}>Listening</option>
+            </select>
+          </div>
+          ${filteredHist.length === 0 ? `<p class="muted">Aucune session pour ce filtre.</p>` : `
+            <div class="table-wrap"><table class="data-table">
+              <thead><tr><th>Date</th><th>Session</th><th>Score</th><th>Temps actif</th><th>Moy. / Q (cible)</th></tr></thead>
+              <tbody>${filteredHist.slice(0, 40).map(h => `
+                <tr>
+                  <td class="tabular muted" style="white-space:nowrap">${fmtDate(h.completedAt)}</td>
+                  <td><strong>${esc(h.title)}</strong></td>
+                  <td class="tabular" style="white-space:nowrap"><strong>${h.score}/${h.total}</strong> (${h.pct} %)${h.category === "exam" ? ` · <span class="badge badge-brand">${h.estScore}/495</span>` : ""}</td>
+                  <td class="tabular">${fmtTime(h.activeSec)}</td>
+                  <td class="tabular">${h.avgSec} s <span class="muted">(${h.targetAvgQ || TARGET_PER_Q[h.category] || 45}s)</span></td>
+                </tr>`).join("")}
+              </tbody>
+            </table></div>`}
+        </section>
+
+        <section class="panel panel-tight row-between">
+          <div><strong style="font-size:13px">Sauvegarde locale</strong><p class="brand-sub">Exportez ou importez votre historique complet (JSON) pour changer d'appareil.</p></div>
+          <div class="row-wrap">
+            <button class="btn btn-sm" data-action="export">Exporter JSON</button>
+            <label class="btn btn-sm" style="cursor:pointer">Importer JSON<input type="file" accept=".json,application/json" class="hidden" data-action="import" /></label>
+            ${state.confirmReset
+              ? `<button class="btn btn-danger btn-sm" data-action="reset-confirm">Confirmer</button><button class="btn btn-sm" data-action="reset-cancel">Annuler</button>`
+              : `<button class="btn btn-danger btn-sm" data-action="reset-ask">Réinitialiser</button>`}
+          </div>
+        </section>
+      </div>`;
+  }
+
+  function renderLessonContent(lesson) {
+    if (!lesson) return "";
+    const subs = cache.subtopics.filter(s => s.grammarId === lesson.id);
+    return `
+      <div class="stack-md">
+        <div class="row-between" style="border-bottom:1px solid var(--line);padding-bottom:12px">
+          <div>
+            <div class="row-wrap" style="margin-bottom:6px"><span class="badge badge-brand mono">${lesson.code}</span><span class="badge">${esc(lesson.pdfPages)}</span></div>
+            <h2 class="section-title">${esc(lesson.title)}</h2>
+            <p class="muted" style="margin:6px 0 0 0">${esc(lesson.summary)}</p>
+          </div>
+          <button class="btn btn-primary btn-sm" data-action="goto-focus" data-topic="${lesson.id}">Pratiquer ce point (5 séries) →</button>
+        </div>
+        ${subs.length ? `<div class="row-wrap">${subs.map(s => {
+          const st = state.subTopicStats[s.id];
+          const ci = st ? wilsonCI(st.correct, st.total) : null;
+          return `<span class="badge ${ci ? (ci.pct < 60 ? "badge-bad" : (ci.lo >= 75 ? "badge-ok" : "")) : ""}">${esc(s.label)}${ci ? ` : ${ci.pct}% (n=${st.total})` : ""}</span>`;
+        }).join("")}</div>` : ""}
+        ${lesson.sections.map(sec => `
+          <div>
+            <h3 style="margin:0 0 6px 0;font-size:15px;font-weight:700">${esc(sec.heading)}</h3>
+            ${sec.intro ? `<p style="margin:0 0 10px 0;color:var(--muted)">${esc(sec.intro)}</p>` : ""}
+            ${sec.table ? `<div class="doc-table-wrap"><table><thead><tr>${sec.table.headers.map(h => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${sec.table.rows.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>` : ""}
+            ${Array.isArray(sec.bullets) && sec.bullets.length ? `<ul style="margin:8px 0 0 18px;padding:0;line-height:1.6">${sec.bullets.map(b => `<li style="margin-bottom:5px">${esc(b)}</li>`).join("")}</ul>` : ""}
+            ${Array.isArray(sec.traps) && sec.traps.length ? sec.traps.map(tr => `<div class="trap-box"><div><strong style="color:var(--bad)">À éviter :</strong> <span class="hl-bad">${esc(tr.wrong)}</span></div><div style="margin-top:4px"><strong style="color:var(--ok)">Exact :</strong> <span class="hl-ok">${esc(tr.right)}</span></div><div class="muted" style="margin-top:4px;font-size:12px">${esc(tr.why)}</div></div>`).join("") : ""}
+          </div>`).join(`<hr style="border:0;border-top:1px solid var(--line);margin:4px 0" />`)}
+      </div>`;
+  }
+
+  function renderLessonsTab() {
+    const q = (state.lessonSearch || "").trim().toLowerCase();
+    const filtered = cache.lessons.filter(l => !q || (l.code + " " + l.title + " " + l.summary + " " + JSON.stringify(l.sections)).toLowerCase().includes(q));
+    const cur = cache.lessonMap[state.selectedLessonId] || filtered[0] || cache.lessons[0];
+    const showList = state.mobileLessonView === "list";
+    return `
+      <div class="lessons-layout">
+        <aside class="panel ${showList ? "" : "mobile-hide"}" style="padding:0;overflow:hidden">
+          <div style="padding:12px;border-bottom:1px solid var(--line);background:var(--surface-2)">
+            <label for="lesson-search" class="subsection-title" style="display:block;margin-bottom:6px">12 Fiches de référence</label>
+            <input id="lesson-search" class="input" style="width:100%" type="search" placeholder="Rechercher (ex. whose, until...)" value="${esc(state.lessonSearch)}" data-action="lesson-search" />
+          </div>
+          <div>${filtered.map(l => `<button class="lesson-list-item ${cur && cur.id === l.id ? "active" : ""}" data-action="select-lesson" data-lesson="${l.id}"><span class="lesson-code">${l.code}</span><div><div style="font-size:13px;font-weight:600">${esc(l.title)}</div><div class="text-xs-min muted">${esc(l.pdfPages)}</div></div></button>`).join("")}</div>
+        </aside>
+        <section class="panel ${showList ? "mobile-hide" : ""}">
+          <div class="desktop-hide" style="margin-bottom:12px"><button class="btn btn-sm" data-action="lesson-back">← Toutes les fiches</button></div>
+          ${renderLessonContent(cur)}
+        </section>
+      </div>`;
+  }
+
+  function renderFocusTab() {
+    const curGid = state.selectedFocusTopic || "g01";
+    const curLesson = cache.lessonMap[curGid];
+    const fObj = cache.files[focusFileFor(curGid)] || {};
+    const sets = fObj[curGid] || [];
+    return `
+      <div class="stack-md">
+        <section class="panel panel-tight">
+          <div class="row-between" style="margin-bottom:10px">
+            <div><h2 class="section-title">Focus Grammaire — 5 séries dédiées par thème</h2><p class="brand-sub">Cible : 20 s / question (3 min 20 s pour 10 Q).</p></div>
+            <button class="btn btn-sm" data-action="goto-lesson" data-lesson="${curGid}">Fiche ${curLesson.code}</button>
+          </div>
+          <div class="topic-grid">
+            ${cache.lessons.map(l => {
+              const st = state.grammarStats[l.id];
+              const pct = st && st.total ? Math.round((100 * st.correct) / st.total) : null;
+              return `<button class="topic-btn ${l.id === curGid ? "active" : ""}" data-action="select-focus-topic" data-topic="${l.id}"><div class="row-between" style="width:100%"><span class="mono" style="font-weight:700;color:var(--brand)">${l.code}</span><span class="text-xs-min muted tabular">${pct != null ? pct + "%" : "—"}</span></div><span style="font-size:12px;font-weight:600">${esc(l.title)}</span></button>`;
+            }).join("")}
+          </div>
+        </section>
+        <section class="panel">
+          <div class="panel-header"><div><span class="badge badge-brand mono">${curLesson.code}</span><h3 style="margin:6px 0 2px 0;font-size:17px;font-weight:700">${esc(curLesson.title)}</h3></div><button class="btn btn-sm" data-action="open-lesson-modal" data-lesson="${curGid}">Aperçu du cours</button></div>
+          <div class="card-grid">
+            ${sets.map(s => {
+              const best = state.bestBySet[s.id];
+              return `<div class="item-card"><div class="row-between"><span class="badge badge-brand">${esc(s.level)}</span>${best ? `<span class="badge ${best.pct >= 80 ? "badge-ok" : "badge-warn"} tabular">${best.score}/${best.total} (${best.pct}%)</span>` : `<span class="badge">Nouvelle</span>`}</div><div><div style="font-size:15px;font-weight:700">${esc(s.title)}</div><div class="text-xs-min muted">10 Q · Cible 03:20 (20 s/Q)</div></div><div style="margin-top:auto"><button class="btn btn-primary btn-sm" style="width:100%" data-action="start-focus" data-topic="${curGid}" data-set="${s.id}">${best ? "Refaire" : "Lancer"}</button></div></div>`;
+            }).join("")}
+          </div>
+        </section>
+      </div>`;
+  }
+
+  function renderPracticeTab() {
+    const tier = state.practiceTier;
+    const sections = [
+      { key: "part5", title: "Part 5 — Phrases à compléter", target: "20 s / Q" },
+      { key: "part6", title: "Part 6 — Textes à compléter", target: "30 s / Q (2 min / texte)" },
+      { key: "part7", title: "Part 7 — Textes simples", target: "55 s / Q" },
+      { key: "part8", title: "Part 8 — Textes multiples", target: "72 s / Q (6 min / dossier)" }
+    ].filter(s => state.practiceFilter === "all" || state.practiceFilter === s.key);
+
+    return `
+      <div class="stack-md">
+        <div class="panel panel-tight stack-sm">
+          <div class="row-between">
+            <div>
+              <h2 class="section-title">Entraînement Reading — Deux niveaux calibrés</h2>
+              <p class="brand-sub">${tier === "ets" ? "<strong>Standard ETS :</strong> 5 nouvelles séries par partie (495 Q) calquées sur la longueur, les formats (SMS smartphone, annonce épinglée, navigateur/panier) et la difficulté de <em>TOEIC Form ST-05</em>." : "<strong>Avancé / Pièges (V1) :</strong> vos 9 séries initiales (223 Q), plus denses et piégeuses pour viser au-dessus du niveau examen."}</p>
+            </div>
+            <div class="seg-group">
+              <button class="seg-btn ${tier === "ets" ? "active" : ""}" data-action="practice-tier" data-tier="ets">Standard ETS (20 séries)</button>
+              <button class="seg-btn ${tier === "v1" ? "active" : ""}" data-action="practice-tier" data-tier="v1">Avancé / Pièges V1 (9 séries)</button>
+            </div>
+          </div>
+          <div class="seg-group">
+            ${[["all","Toutes"],["part5","Part 5"],["part6","Part 6"],["part7","Part 7"],["part8","Part 8"]].map(([k,l]) => `<button class="seg-btn ${state.practiceFilter === k ? "active" : ""}" data-action="practice-filter" data-filter="${k}">${l}</button>`).join("")}
+          </div>
+        </div>
+        ${sections.map(sec => {
+          let list = [];
+          if (tier === "ets") list = cache.files[`ets_${sec.key.replace("part","p")}.json`] || [];
+          else {
+            const obj = (sec.key === "part5" || sec.key === "part6") ? cache.files["practice_p5_p6.json"] : cache.files["practice_p7_p8.json"];
+            list = (obj && obj[sec.key]) || [];
+          }
+          return `
+            <section class="panel">
+              <div class="panel-header"><div><h3 style="margin:0;font-size:16px;font-weight:700">${sec.title}</h3><p class="brand-sub">Cadence officielle conseillée : <strong>${sec.target}</strong></p></div><span class="badge tabular">${list.length} série(s)</span></div>
+              <div class="card-grid">
+                ${list.map(s => {
+                  const totalQ = s.questions ? s.questions.length : s.passages.reduce((a, p) => a + p.questions.length, 0);
+                  const best = state.bestBySet[s.id];
+                  const tgt = totalQ * TARGET_PER_Q[sec.key];
+                  return `
+                    <div class="item-card">
+                      <div class="row-between">
+                        <span class="badge badge-brand tabular">${totalQ} Q · ${tier === "ets" ? "ETS" : "Avancé"}</span>
+                        ${best ? `<span class="badge ${best.pct >= 80 ? "badge-ok" : "badge-warn"} tabular">${best.score}/${best.total} (${best.pct}%)</span>` : `<span class="badge">Nouvelle</span>`}
+                      </div>
+                      <div><div style="font-size:15px;font-weight:700">${esc(s.title)}</div><div class="text-xs-min muted">${esc(s.subtitle)}</div><div class="text-xs-min muted">Cible totale : ${fmtTime(tgt)} (${TARGET_PER_Q[sec.key]} s/Q)</div></div>
+                      <div style="margin-top:auto"><button class="btn btn-primary btn-sm" style="width:100%" data-action="start-practice" data-tier="${tier}" data-kind="${sec.key}" data-set="${s.id}">${best ? "Recommencer" : "Démarrer"}</button></div>
+                    </div>`;
+                }).join("")}
+              </div>
+            </section>`;
+        }).join("")}
+      </div>`;
+  }
+
+  function renderExamsTab() {
+    const tier = state.examTier;
+    const list = MODE === "site"
+      ? (tier === "ets" ? MANIFEST.exams_ets : MANIFEST.exams_v1)
+      : (tier === "ets" ? BUNDLED.exams.ets : BUNDLED.exams.v1);
+    return `
+      <div class="stack-md">
+        <section class="panel stack-sm">
+          <div class="row-between">
+            <div>
+              <h2 class="section-title">10 Examens Blancs Complets Reading (100 Q · 75 min)</h2>
+              <p class="brand-sub">Part 5 (30 Q · 10 min) · Part 6 (16 Q · 8 min) · Part 7 (29 Q · 26 min 35) · Part 8 (25 Q · 30 min).</p>
+            </div>
+            <div class="seg-group">
+              <button class="seg-btn ${tier === "ets" ? "active" : ""}" data-action="exam-tier" data-tier="ets">Standard ETS (5)</button>
+              <button class="seg-btn ${tier === "v1" ? "active" : ""}" data-action="exam-tier" data-tier="v1">Avancé / Pièges V1 (5)</button>
+            </div>
+          </div>
+          <div class="row-between">
+            <span class="text-xs-min muted"><strong>Mode de correction :</strong></span>
+            <div class="seg-group">
+              <button class="seg-btn ${state.examMode === "guided" ? "active" : ""}" data-action="exam-mode" data-mode="guided">Au fil de l'eau (pause chrono)</button>
+              <button class="seg-btn ${state.examMode === "strict" ? "active" : ""}" data-action="exam-mode" data-mode="strict">Examen strict (75 min)</button>
+            </div>
+          </div>
+        </section>
+        <div class="card-grid">
+          ${list.map(ex => {
+            const best = state.bestBySet[ex.id];
+            return `
+              <div class="item-card">
+                <div class="row-between"><span class="badge badge-brand tabular">100 Q · ${tier === "ets" ? "Standard ETS" : "Avancé V1"}</span>${best ? `<span class="badge ${best.pct >= 80 ? "badge-ok" : "badge-warn"} tabular">${best.score}/100 · ~${best.estReading}/495</span>` : `<span class="badge">Non passé</span>`}</div>
+                <div><div style="font-size:16px;font-weight:700">${esc(ex.title)}</div><div class="text-xs-min muted" style="margin-top:3px">Secteurs : ${esc(ex.sectors || "Mixtes")}</div></div>
+                <div style="margin-top:auto"><button class="btn btn-primary" style="width:100%" data-action="start-exam" data-tier="${tier}" data-exam="${ex.id}">${best ? "Repasser" : "Lancer l'examen"}</button></div>
+              </div>`;
+          }).join("")}
+        </div>
+      </div>`;
+  }
+
+  function renderCustomTab() {
+    const gramN = (state.attempts || []).filter(a => a.grammarId !== "reading" && a.category !== "listening").length;
+    const readN = (state.attempts || []).filter(a => a.grammarId === "reading" && a.category !== "listening").length;
+    const weakList = cache.subtopics
+      .map(s => {
+        const st = state.subTopicStats[s.id];
+        if (!st || !st.total) return null;
+        const ci = wilsonCI(st.correct, st.total);
+        return { s, st, ci };
+      })
+      .filter(Boolean)
+      .sort((a, b) => a.ci.lo - b.ci.lo)
+      .slice(0, 6);
+
+    return `
+      <div class="stack-md">
+        <section class="panel stack-sm">
+          <div>
+            <h2 class="section-title">Tests personnalisés adaptatifs (25 questions)</h2>
+            <p class="brand-sub">Construits dynamiquement à partir de vos <strong>erreurs récentes non consolidées</strong> et de vos <strong>sous-notions à plus faible borne basse de confiance</strong>. Chaque question propose un bouton <strong>« Coup de pouce (Indice) »</strong> affichant la règle sans donner la réponse.</p>
+          </div>
+          ${gramN >= 20 && readN >= 20
+            ? `<div class="alert-ok">Assez de données collectées (<strong>${gramN} Q grammaire</strong> et <strong>${readN} Q lecture</strong>) : vous pouvez désormais cibler séparément les tests <strong>Grammaire</strong> et <strong>Textes</strong> !</div>`
+            : `<div class="notice-bar"><span class="text-xs-min">Données collectées : <strong>${gramN} Q grammaire</strong> · <strong>${readN} Q lecture</strong>. Le mode <strong>Mixte</strong> est recommandé jusqu'à 20 réponses dans chaque catégorie.</span></div>`}
+          <div class="card-grid">
+            <div class="item-card">
+              <span class="badge badge-brand">Recommandé</span>
+              <div style="font-size:16px;font-weight:700">Test personnalisé — Mixte</div>
+              <p class="text-xs-min muted" style="margin:0">~16 questions courtes grammaire/vocabulaire + ~9 questions de textes Part 7/8 sur vos points faibles.</p>
+              <button class="btn btn-primary" style="margin-top:auto" data-action="start-custom" data-cmode="mixed">Générer 25 Q (Mixte)</button>
+            </div>
+            <div class="item-card">
+              <span class="badge">Ciblé langue</span>
+              <div style="font-size:16px;font-weight:700">Test personnalisé — Grammaire</div>
+              <p class="text-xs-min muted" style="margin:0">25 questions courtes focalisées sur vos sous-notions grammaticales les moins maîtrisées.</p>
+              <button class="btn btn-primary" style="margin-top:auto" data-action="start-custom" data-cmode="grammar">Générer 25 Q (Grammaire)</button>
+            </div>
+            <div class="item-card">
+              <span class="badge">Ciblé lecture</span>
+              <div style="font-size:16px;font-weight:700">Test personnalisé — Textes</div>
+              <p class="text-xs-min muted" style="margin:0">~25 questions issues de documents Part 7 &amp; Part 8 priorisant vos compétences lecture les plus faibles.</p>
+              <button class="btn btn-primary" style="margin-top:auto" data-action="start-custom" data-cmode="reading">Générer 25 Q (Textes)</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h3 class="section-title" style="margin-bottom:10px">Sous-notions actuellement priorisées par le moteur</h3>
+          ${weakList.length === 0
+            ? `<p class="muted">Pas encore d'erreurs enregistrées : le test mélangera des sous-notions variées pour vous diagnostiquer.</p>`
+            : `<div class="table-wrap"><table class="data-table"><thead><tr><th>Sous-notion</th><th>Thème</th><th>Score &amp; IC 95 %</th><th>Rappel / Indice</th></tr></thead><tbody>
+                ${weakList.map(x => `<tr><td><strong>${esc(x.s.label)}</strong></td><td class="mono">${grammarShort(x.s.grammarId)}</td><td class="tabular">${x.ci.pct}% <span class="muted">[${x.ci.lo}–${x.ci.hi}%] (n=${x.st.total})</span></td><td class="text-xs-min muted">${esc(x.s.hint)}</td></tr>`).join("")}
+              </tbody></table></div>`}
+        </section>
+      </div>`;
+  }
+
+  function renderListeningTab() {
+    const ls = cache.files["listening.json"];
+    const hasVoices = !!(window.speechSynthesis && (window.speechSynthesis.getVoices() || []).some(v => (v.lang || "").toLowerCase().startsWith("en")));
+    return `
+      <div class="stack-md">
+        <section class="panel stack-sm">
+          <div class="row-between">
+            <div>
+              <h2 class="section-title">Entraînement Listening TOEIC® (95 questions)</h2>
+              <p class="brand-sub">Audio généré en direct par la synthèse vocale de votre navigateur (<strong>US / UK / AU</strong>) — transcription masquée avant validation, révélée à la correction.</p>
+            </div>
+            <div class="row-wrap">
+              <select class="select" data-action="ls-accent" aria-label="Accent">
+                <option value="auto" ${state.lsAccent === "auto" ? "selected" : ""}>Accents : Auto (US/UK/AU)</option>
+                <option value="en-US" ${state.lsAccent === "en-US" ? "selected" : ""}>Américain (US)</option>
+                <option value="en-GB" ${state.lsAccent === "en-GB" ? "selected" : ""}>Britannique (UK)</option>
+                <option value="en-AU" ${state.lsAccent === "en-AU" ? "selected" : ""}>Australien (AU)</option>
+              </select>
+              <select class="select" data-action="ls-rate" aria-label="Vitesse">
+                <option value="0.85" ${state.lsRate === 0.85 ? "selected" : ""}>Vitesse 0.85×</option>
+                <option value="1" ${state.lsRate === 1 ? "selected" : ""}>Vitesse 1.0×</option>
+                <option value="1.1" ${state.lsRate === 1.1 ? "selected" : ""}>Vitesse 1.1×</option>
+              </select>
+              <label class="text-xs-min row-wrap" style="cursor:pointer"><input type="checkbox" ${state.lsPreRead ? "checked" : ""} data-action="ls-preread" /> Pré-lecture 10 s (P3/P4)</label>
+            </div>
+          </div>
+          ${!hasVoices ? `<div class="alert-warn">Aucune voix anglaise locale n'a été détectée par ce navigateur : un mode <strong>script temporisé de secours</strong> s'affichera automatiquement à la place de l'audio si besoin. Sur Chrome / Edge / Safari, les voix anglaises fonctionnent directement.</div>` : ""}
+        </section>
+        <div class="card-grid">
+          ${[
+            ["part1", "Part 1 — Photographies", "10 Q", "Décrire l'action réelle sur 10 photographies professionnelles (4 affirmations audio masquées avant correction)."],
+            ["part2", "Part 2 — Questions & Réponses", "25 Q", "Questions directes/indirectes et 3 réponses A/B/C audio uniquement (pièges phonétiques & paraphrases)."],
+            ["part3", "Part 3 — Conversations", "30 Q", "10 conversations à 2 ou 3 locuteurs (dont 3 avec tableau/graphique à croiser)."],
+            ["part4", "Part 4 — Exposés & Annonces", "30 Q", "10 messages vocaux, annonces et séminaires (dont 3 avec tableau/programme)."]
+          ].map(([k, t, cnt, d]) => {
+            const st = state.listeningStats[k.replace("part","p")];
+            return `<div class="item-card">
+              <div class="row-between"><span class="badge badge-brand tabular">${cnt}</span>${st ? `<span class="badge tabular">${st.correct}/${st.total} (${Math.round(100*st.correct/st.total)}%)</span>` : `<span class="badge">Nouveau</span>`}</div>
+              <div style="font-size:15px;font-weight:700">${t}</div>
+              <p class="text-xs-min muted" style="margin:0">${d}</p>
+              <button class="btn btn-primary btn-sm" style="margin-top:auto" data-action="start-listening" data-lpart="${k}" ${!ls && MODE === "site" ? "" : ""}>Lancer ${t.split("—")[0].trim()}</button>
+            </div>`;
+          }).join("")}
+        </div>
+      </div>`;
+  }
+
+  function renderTipsTab() {
+    const spP5 = avgSpeedFor(["focus","part5"]), spP6 = avgSpeedFor(["part6"]), spP7 = avgSpeedFor(["part7"]), spP8 = avgSpeedFor(["part8"]);
+    const weakSubs = cache.subtopics
+      .map(s => { const st = state.subTopicStats[s.id]; return st && st.total >= 2 ? { s, st, ci: wilsonCI(st.correct, st.total) } : null; })
+      .filter(Boolean).sort((a,b) => a.ci.lo - b.ci.lo).slice(0, 3);
+    const hets = cache.lessons.map(l => ({ l, h: getHeterogeneity(l.id) })).filter(x => x.h);
+    const alerts = [];
+    if (spP5 && spP5.avg > 22) alerts.push(`Votre cadence <strong>Part 5 (${spP5.avg} s/Q)</strong> dépasse la cible de <strong>20 s/Q</strong>. Concentrez-vous sur les mots avant/après le trou sans traduire toute la phrase.`);
+    if (spP6 && spP6.avg > 34) alerts.push(`Votre cadence <strong>Part 6 (${spP6.avg} s/Q)</strong> dépasse la cible de <strong>30 s/Q</strong> (2 min/texte).`);
+    if (spP7 && spP7.avg > 60) alerts.push(`Votre cadence <strong>Part 7 (${spP7.avg} s/Q)</strong> dépasse la cible de <strong>55 s/Q</strong>. Lisez la question avant de scanner le texte.`);
+    if (spP8 && spP8.avg > 78) alerts.push(`Votre cadence <strong>Part 8 (${spP8.avg} s/Q)</strong> dépasse la cible de <strong>72 s/Q</strong> (6 min/dossier).`);
+    hets.forEach(x => alerts.push(`<strong>${x.l.code} hétérogène (écart ${x.h.spread}%) :</strong> « ${esc(x.h.strongest.label)} » (${x.h.strongest.pct}%) est bien mieux acquis que « ${esc(x.h.weakest.label)} » (${x.h.weakest.pct}%). Travaillez prioritairement cette sous-notion.`));
+
+    return `
+      <div class="stack-md">
+        <section class="panel stack-sm">
+          <h2 class="section-title">Diagnostic personnalisé &amp; Priorités en direct</h2>
+          ${alerts.length ? alerts.map(a => `<div class="alert-warn">${a}</div>`).join("") : `<div class="alert-ok">Aucune alerte de cadence critique pour le moment. Poursuivez vos entraînements chronométrés pour affiner le diagnostic.</div>`}
+          ${weakSubs.length ? `
+            <div>
+              <h3 style="margin:6px 0 8px 0;font-size:14px;font-weight:700">Vos 3 sous-notions les plus fragiles</h3>
+              <div class="card-grid">${weakSubs.map(w => `
+                <div class="item-card">
+                  <div class="row-between"><span class="badge badge-bad tabular">${w.ci.pct}% (n=${w.st.total})</span><span class="mono text-xs-min muted">${grammarShort(w.s.grammarId)}</span></div>
+                  <div style="font-weight:700;font-size:14px">${esc(w.s.label)}</div>
+                  <div class="text-xs-min muted">${esc(w.s.hint)}</div>
+                  <div class="row-wrap" style="margin-top:auto">
+                    ${cache.lessonMap[w.s.grammarId] ? `<button class="btn btn-xs" data-action="goto-lesson" data-lesson="${w.s.grammarId}">Revoir le cours</button><button class="btn btn-xs btn-primary" data-action="goto-focus" data-topic="${w.s.grammarId}">Focus</button>` : `<button class="btn btn-xs btn-primary" data-action="start-custom" data-cmode="reading">Test ciblé</button>`}
+                  </div>
+                </div>`).join("")}</div>
+            </div>` : ""}
+        </section>
+
+        <div class="split-pane">
+          <section class="panel stack-sm">
+            <h2 class="section-title">Guide officiel — Listening (45 min)</h2>
+            <ul style="margin:0 0 0 18px;line-height:1.65">
+              <li><strong>Lecture anticipée obligatoire (Parts 3 &amp; 4) :</strong> lisez les 3 questions <em>avant</em> que l'audio ne démarre (profitez des pauses de consigne). Ne lisez jamais les options pendant l'écoute si vous perdez le fil.</li>
+              <li><strong>Ne bloquez jamais sur une question ratée :</strong> cochez votre meilleure intuition en 1 seconde et passez immédiatement aux questions du groupe suivant.</li>
+              <li><strong>Part 1 (Photos) :</strong> éliminez les verbes d'action impossibles, méfiez-vous du <em>is being + P.P.</em> (action en cours) quand aucun humain n'est visible.</li>
+              <li><strong>Part 2 (Q&amp;R) :</strong> éliminez les réponses qui répètent le même mot ou un homophone de la question. Le TOEIC adore les réponses <em>indirectes</em> (ex. « Where is the file? » → « Ask Sarah, she had it. »).</li>
+              <li><strong>Accents :</strong> habituez votre oreille aux accents américain, britannique, canadien et australien (20 min/jour de podcasts BBC / ABC / NPR).</li>
+            </ul>
+          </section>
+          <section class="panel stack-sm">
+            <h2 class="section-title">Guide officiel — Reading (75 min)</h2>
+            <div class="doc-table-wrap"><table>
+              <thead><tr><th>Partie</th><th>Volume</th><th>Budget temps</th><th>Cadence</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Part 5</strong></td><td>30 Q</td><td>10 min max</td><td><strong>20 s / Q</strong></td></tr>
+                <tr><td><strong>Part 6</strong></td><td>16 Q (4 textes)</td><td>8 min max</td><td><strong>30 s / Q</strong> (2 min/texte)</td></tr>
+                <tr><td><strong>Part 7 (simple)</strong></td><td>29 Q (9 docs)</td><td>27 min max</td><td><strong>55 s / Q</strong></td></tr>
+                <tr><td><strong>Part 8 (multi)</strong></td><td>25 Q (5 dossiers)</td><td>30 min max</td><td><strong>72 s / Q</strong> (6 min/dossier)</td></tr>
+              </tbody>
+            </table></div>
+            <ul style="margin:0 0 0 18px;line-height:1.65">
+              <li><strong>Méthode Part 5 :</strong> vérifiez d'abord les options (si même famille de mots → regardez seulement 2 mots avant/après le trou sans traduire).</li>
+              <li><strong>Scanning Part 7/8 :</strong> cherchez le mot-ancre (date, nom, code produit) puis la <em>paraphrase</em> (une copie mot pour mot d'un autre paragraphe est souvent un piège).</li>
+              <li><strong>Objectif 785+ :</strong> aucune réponse négative ! Ne laissez <strong>jamais</strong> de case vide dans les 2 dernières minutes.</li>
+              <li><strong>Veille du test :</strong> repos et 10 minutes d'écoute anglaise légère seulement — pas de bachotage tardif.</li>
+            </ul>
+          </section>
+        </div>
+      </div>`;
+  }
+
+  /* ================== SESSION RUNNER ================== */
+  function renderCorrectionBlock(q, chosen, showSentence) {
+    const ok = chosen === q.answer, isMiss = chosen == null;
+    const l = cache.lessonMap[q.grammarId];
+    return `
+      <div class="corr-box ${ok ? "" : "wrong"}">
+        <div class="corr-title">
+          <span style="color:${ok ? "var(--ok)" : "var(--bad)"}">${ok ? "✓ Réponse exacte" : (isMiss ? "Non répondu → " + LETTERS[q.answer] : `✗ Incorrect (${LETTERS[chosen]} → ${LETTERS[q.answer]})`)}</span>
+          <div class="row-wrap">
+            ${q.subTopic ? `<span class="badge">${esc(subTopicLabel(q.subTopic))}</span>` : ""}
+            ${l ? `<button class="btn btn-xs" data-action="open-lesson-modal" data-lesson="${l.id}">Fiche ${l.code}</button>` : ""}
+          </div>
+        </div>
+        ${showSentence ? `<div class="corr-sentence">${formatPromptWithBlank(q.prompt, q.options[q.answer])}</div>` : `<div style="margin:4px 0 6px 0;font-weight:600">${esc(q.prompt)}</div>`}
+        ${!ok && !isMiss ? `<div class="text-xs-min" style="margin-bottom:6px"><span class="muted">Votre choix :</span> <span class="hl-bad">${LETTERS[chosen]}. ${esc(q.options[chosen])}</span> &nbsp; <span class="muted">Exact :</span> <span class="hl-ok">${LETTERS[q.answer]}. ${esc(q.options[q.answer])}</span></div>` : ""}
+        ${q.trapType ? `<div class="text-xs-min muted" style="margin-bottom:4px"><strong>Type de piège :</strong> ${esc(q.trapType)}</div>` : ""}
+        ${q.evidence ? `<div class="corr-evidence"><strong>Extrait justificatif :</strong> « ${esc(q.evidence)} »</div>` : ""}
+        <div><strong>Explication :</strong> ${esc(q.explanation)}</div>
+      </div>`;
+  }
+
+  function renderQuestionCard(q, sess, isValidated, showFullHeader, hideTextBeforeVal) {
+    const chosen = sess.answers[q.id];
+    const disableOpts = isValidated && sess.mode !== "strict";
+    const isCustom = sess.category === "custom";
+    const hintOpen = !!state.activeHints[q.id];
+    const subObj = q.subTopic ? cache.subMap[q.subTopic] : null;
+    const hideTxt = hideTextBeforeVal && !isValidated;
+
+    return `
+      <div class="q-card">
+        <div class="row-between">
+          <span class="badge badge-brand tabular">Question ${q.qNum}</span>
+          <div class="row-wrap">
+            ${isCustom && !isValidated && subObj ? `<button class="btn btn-xs btn-hint" data-action="toggle-hint" data-qid="${q.id}">${hintOpen ? "Masquer l'indice" : "Coup de pouce (Indice)"}</button>` : ""}
+            ${isValidated && sess.mode !== "strict" ? `<span class="badge ${chosen === q.answer ? "badge-ok" : "badge-bad"}">${chosen === q.answer ? "Exact" : "Erreur"}</span>` : ""}
+          </div>
+        </div>
+        ${isCustom && hintOpen && subObj && !isValidated ? `<div class="hint-box"><strong>Indice — ${esc(subObj.label)} :</strong> ${esc(subObj.hint)}</div>` : ""}
+        <div class="q-prompt">${hideTxt ? "<em>(Écoutez l'audio ci-dessus, puis choisissez la lettre correspondante)</em>" : (showFullHeader ? formatPromptWithBlank(q.prompt, null) : esc(q.prompt))}</div>
+        <div class="options-list">
+          ${q.options.map((opt, oi) => {
+            let cls = "opt-btn";
+            if (isValidated && sess.mode !== "strict") {
+              if (oi === q.answer) cls += " is-correct";
+              else if (oi === chosen && chosen !== q.answer) cls += " is-wrong";
+            } else if (oi === chosen) cls += " selected";
+            return `<button class="${cls}" ${disableOpts ? "disabled" : ""} data-action="select-opt" data-qid="${q.id}" data-opt="${oi}"><span class="opt-letter">${LETTERS[oi]}</span><span>${hideTxt ? `Option ${LETTERS[oi]} (masquée avant correction)` : esc(opt)}</span></button>`;
+          }).join("")}
+        </div>
+        ${isValidated && sess.mode !== "strict" ? renderCorrectionBlock(q, chosen, showFullHeader) : ""}
+      </div>`;
+  }
+
+  function renderAudioControls(u, isValidated) {
+    const statusTxt =
+      audioStatus === "preread" ? `Pré-lecture des questions : ${preReadSecLeft} s…` :
+      audioStatus === "playing" ? "Lecture audio en cours…" :
+      audioStatus === "fallback" ? "Mode script temporisé (pas de voix anglaise locale)" : "Prêt à écouter";
+    const showScriptFallback = audioStatus === "fallback";
+    let scriptHtml = "";
+    if (isValidated || showScriptFallback) {
+      if (u.kind === "ls_p1") scriptHtml = `<div class="script-box"><strong>Transcription :</strong><ul style="margin:6px 0 0 18px">${u.item.statements.map((s,i)=>`<li><strong>(${LETTERS[i]})</strong> ${esc(s)}</li>`).join("")}</ul></div>`;
+      else if (u.kind === "ls_p2") scriptHtml = `<div class="script-box"><strong>Question :</strong> ${esc(u.item.prompt)}<ul style="margin:6px 0 0 18px">${u.item.options.map((s,i)=>`<li><strong>(${LETTERS[i]})</strong> ${esc(s)}</li>`).join("")}</ul></div>`;
+      else if (u.kind === "ls_p3") scriptHtml = `<div class="script-box"><strong>Script de la conversation :</strong>${u.item.turns.map(t=>`<div style="margin-top:4px"><strong>${esc(t.speaker)} :</strong> ${esc(t.text)}</div>`).join("")}</div>`;
+      else if (u.kind === "ls_p4") scriptHtml = `<div class="script-box"><strong>Script de l'exposé (${esc(u.item.context || "")}) :</strong><p style="margin:6px 0 0 0">${esc(u.item.script)}</p></div>`;
+    }
+    return `
+      <div class="audio-bar">
+        <div class="row-wrap">
+          <button class="btn btn-primary btn-sm" data-action="ls-play">Écouter / Rejouer</button>
+          <button class="btn btn-sm" data-action="ls-stop">Stop</button>
+          <span class="badge" id="audio-status-lbl">${statusTxt}</span>
+        </div>
+        <span class="text-xs-min muted">Voix : ${state.lsAccent === "auto" ? "US/UK/AU" : state.lsAccent} · ${state.lsRate}×</span>
+      </div>
+      ${scriptHtml}`;
+  }
+
+  function renderRunner() {
+    const sess = state.activeSession;
+    const u = sess.units[sess.unitIndex];
+    const isStrict = sess.mode === "strict";
+    const isValidated = !!sess.validatedUnits[sess.unitIndex] && !isStrict;
+    const isLast = sess.unitIndex === sess.units.length - 1;
+    const answeredInUnit = u.questions.filter(q => sess.answers[q.id] != null).length;
+    const allInUnitAnswered = answeredInUnit === u.questions.length;
+    const totalAnswered = Object.keys(sess.answers).length;
+    const pctDone = Math.round(((sess.unitIndex + (isValidated ? 1 : 0)) / sess.units.length) * 100);
+    const displaySec = isStrict && sess.timeLimitSec ? Math.max(0, sess.timeLimitSec - sess.elapsedSec) : sess.elapsedSec;
+    const unitCorrect = isValidated ? u.questions.filter(q => sess.answers[q.id] === q.answer).length : 0;
+
+    let mainContent = "";
+    if (u.kind === "single") {
+      mainContent = `
+        <div style="max-width:790px;margin:0 auto">
+          ${renderQuestionCard(u.questions[0], sess, isValidated, true, false)}
+          <div class="row-between">
+            ${isStrict ? `<button class="btn" ${sess.unitIndex === 0 ? "disabled" : ""} data-action="prev-unit">← Précédent</button>` : `<span class="text-xs-min muted tabular">Question ${sess.unitIndex + 1} / ${sess.units.length}</span>`}
+            <div class="row-wrap">
+              ${isStrict
+                ? (isLast ? `<button class="btn btn-primary" data-action="finish-session">Terminer l'examen</button>` : `<button class="btn btn-primary" data-action="next-unit">Suivant →</button>`)
+                : (!isValidated ? `<button class="btn btn-primary" ${!allInUnitAnswered ? "disabled" : ""} data-action="validate-unit">Valider (Entrée)</button>` : `<button class="btn btn-primary" data-action="${isLast ? "finish-session" : "next-unit"}">${isLast ? "Voir le bilan →" : "Question suivante →"}</button>`)}
+            </div>
+          </div>
+        </div>`;
+    } else if (u.kind === "part6") {
+      mainContent = `
+        <div class="split-pane">
+          <div class="doc-pane">
+            <article class="doc-card doc-style-${inferDocStyle(u.passage)}">
+              <div class="doc-card-head"><div class="row-wrap"><span class="badge badge-brand">${esc(u.label)}</span><span class="badge">${esc(u.passage.docType)}</span></div><strong style="font-size:13px">${esc(u.passage.title)}</strong></div>
+              <div class="doc-card-body">${renderMeta(u.passage.meta)}${renderPart6Body(u, sess)}</div>
+            </article>
+          </div>
+          <div>
+            ${isValidated ? `<div class="notice-bar" style="margin-bottom:12px"><strong>Correction : ${unitCorrect}/${u.questions.length}</strong><span class="text-xs-min muted">Chronomètre en pause.</span></div>` : ""}
+            ${u.questions.map(q => renderQuestionCard(q, sess, isValidated, false, false)).join("")}
+            <div class="row-between">
+              ${isStrict ? `<button class="btn" ${sess.unitIndex === 0 ? "disabled" : ""} data-action="prev-unit">← Précédent</button>` : `<span class="text-xs-min muted tabular">${answeredInUnit}/${u.questions.length} sélectionnées</span>`}
+              ${isStrict ? (isLast ? `<button class="btn btn-primary" data-action="finish-session">Terminer</button>` : `<button class="btn btn-primary" data-action="next-unit">Suivant →</button>`) : (!isValidated ? `<button class="btn btn-primary" ${!allInUnitAnswered ? "disabled" : ""} data-action="validate-unit">Valider ce texte (4 Q)</button>` : `<button class="btn btn-primary" data-action="${isLast ? "finish-session" : "next-unit"}">${isLast ? "Voir le bilan →" : "Texte suivant →"}</button>`)}
+            </div>
+          </div>
+        </div>`;
+    } else if (u.kind === "reading") {
+      const docs = u.passage.documents || [];
+      mainContent = `
+        <div class="split-pane">
+          <div class="doc-pane">
+            ${docs.length > 1 ? `<div class="doc-jump-bar"><span class="badge badge-brand">${u.setType === "triple" ? "Triple passage" : "Double passage"}</span>${docs.map((d, di) => `<button class="btn btn-xs" data-action="jump-doc" data-doc="${di}">${esc(d.label || "Doc " + (di + 1))}</button>`).join("")}</div>` : ""}
+            ${docs.map((d, di) => renderDocumentCard(d, di, docs.length)).join("")}
+          </div>
+          <div>
+            ${isValidated ? `<div class="notice-bar" style="margin-bottom:12px"><strong>Correction : ${unitCorrect}/${u.questions.length}</strong><span class="text-xs-min muted">Chronomètre en pause.</span></div>` : ""}
+            ${u.questions.map(q => renderQuestionCard(q, sess, isValidated, false, false)).join("")}
+            <div class="row-between">
+              ${isStrict ? `<button class="btn" ${sess.unitIndex === 0 ? "disabled" : ""} data-action="prev-unit">← Précédent</button>` : `<span class="text-xs-min muted tabular">${answeredInUnit}/${u.questions.length} sélectionnées</span>`}
+              ${isStrict ? (isLast ? `<button class="btn btn-primary" data-action="finish-session">Terminer</button>` : `<button class="btn btn-primary" data-action="next-unit">Suivant →</button>`) : (!isValidated ? `<button class="btn btn-primary" ${!allInUnitAnswered ? "disabled" : ""} data-action="validate-unit">Valider (${u.questions.length} Q)</button>` : `<button class="btn btn-primary" data-action="${isLast ? "finish-session" : "next-unit"}">${isLast ? "Voir le bilan →" : "Suivant →"}</button>`)}
+            </div>
+          </div>
+        </div>`;
+    } else {
+      // Listening runner
+      const isP1 = u.kind === "ls_p1", isP2 = u.kind === "ls_p2";
+      const graphic = u.item.graphic;
+      mainContent = `
+        <div style="max-width:860px;margin:0 auto">
+          ${renderAudioControls(u, isValidated)}
+          ${isP1 ? `<figure class="doc-photo-fig"><img src="${imgUrl(u.item.imageId)}" alt="Listening photograph" style="max-height:380px" /></figure>` : ""}
+          ${graphic && graphic.table ? `<div class="panel panel-tight" style="margin-bottom:12px"><strong style="font-size:13px">${esc(graphic.title || "Graphic")}</strong><div class="doc-table-wrap"><table><thead><tr>${graphic.table.headers.map(h=>`<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${graphic.table.rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div></div>` : ""}
+          ${u.questions.map(q => renderQuestionCard(q, sess, isValidated, false, isP1 || isP2)).join("")}
+          <div class="row-between">
+            <span class="text-xs-min muted tabular">${u.label} (${sess.unitIndex + 1}/${sess.units.length})</span>
+            ${!isValidated
+              ? `<button class="btn btn-primary" ${!allInUnitAnswered ? "disabled" : ""} data-action="validate-unit">Valider et voir le script</button>`
+              : `<button class="btn btn-primary" data-action="${isLast ? "finish-session" : "next-unit"}">${isLast ? "Voir le bilan →" : "Audio suivant →"}</button>`}
+          </div>
+        </div>`;
+    }
+
+    const navStrip = isStrict && strictShowNav ? `
+      <div class="nav-strip">
+        ${sess.units.map((un, ui) => {
+          const allAns = un.questions.every(q => sess.answers[q.id] != null);
+          const lbl = un.questions.length === 1 ? un.qNumStart : `${un.qNumStart}-${un.qNumStart + un.questions.length - 1}`;
+          return `<button class="nav-cell ${ui === sess.unitIndex ? "current" : (allAns ? "answered" : "")}" data-action="goto-unit" data-idx="${ui}">${lbl}</button>`;
+        }).join("")}
+      </div>` : "";
+
+    return `
+      <div class="official-stripe"></div>
+      <div class="runner-header">
+        <div class="runner-header-inner">
+          <div class="row-wrap">
+            <button class="btn btn-sm" data-action="exit-session">← Quitter</button>
+            <div><div style="font-size:14px;font-weight:700;line-height:1.2">${esc(sess.title)}</div><div class="text-xs-min muted tabular">${esc(u.label)} · ${totalAnswered}/${sess.totalQuestions} répondues</div></div>
+          </div>
+          <div class="row-wrap">
+            ${isStrict ? `<button class="btn btn-sm" data-action="toggle-nav">${strictShowNav ? "Masquer la grille" : "Grille Q101–Q200"}</button>` : ""}
+            <div id="runner-pace-pill" class="timer-pill pace-ok"><span>Cible</span></div>
+            <div id="runner-timer-pill" class="timer-pill ${sess.timerRunning ? "running" : "paused"}"><span class="timer-dot"></span><span>${fmtTime(displaySec)}</span></div>
+            ${!isStrict && !isValidated ? `<button class="btn btn-sm" data-action="toggle-pause">${sess.timerRunning ? "Pause" : "Reprendre"}</button>` : ""}
+            ${isStrict ? `<button class="btn btn-primary btn-sm" data-action="finish-session">Remettre la copie</button>` : ""}
+          </div>
+        </div>
+        <div class="progress-track" style="border:0;border-radius:0;height:4px"><div class="progress-fill" style="width:${pctDone}%"></div></div>
+      </div>
+      <main class="runner-body">${navStrip}${mainContent}</main>`;
+  }
+
+  /* ================== SUMMARY VIEW (WITH TARGETED MINI-LESSONS & EXACT PACE!) ================== */
+  function renderSummary() {
+    const sum = state.summarySession, rec = sum.record;
+    const filtered = sum.items.filter(it => state.summaryFilter === "all" || !it.ok);
+    const tgtQ = rec.targetAvgQ || TARGET_PER_Q[rec.category] || 45;
+    const paceLabel =
+      rec.category === "exam" ? `Cible Examen 100 Q : ≤ 45 s/Q (P5 ≤20s · P6 ≤30s · P7 ≤55s · P8 ≤72s)` :
+      rec.category === "part5" || rec.category === "focus" ? `Cible Part 5 : ≤ 20 s / question` :
+      rec.category === "part6" ? `Cible Part 6 : ≤ 30 s / question (2 min / texte)` :
+      rec.category === "part7" ? `Cible Part 7 : ≤ 55 s / question` :
+      rec.category === "part8" ? `Cible Part 8 : ≤ 72 s / question (6 min / dossier)` :
+      `Cible conseillée : ≤ ${tgtQ} s / question`;
+
+    const miniCourseHtml = (sum.weakSubs && sum.weakSubs.length) ? `
+      <section class="panel stack-sm">
+        <div>
+          <h2 class="section-title">Cours ciblé — Notions à retravailler après cette session</h2>
+          <p class="brand-sub">Extraits ciblés sur vos 2 à 3 sous-notions les moins réussies.</p>
+        </div>
+        ${sum.weakSubs.map(w => {
+          const s = cache.subMap[w.sid];
+          if (!s) return "";
+          const l = cache.lessonMap[s.grammarId];
+          const sec = l && l.sections ? l.sections[Math.min(s.lessonSectionIdx || 0, l.sections.length - 1)] : null;
+          return `
+            <div style="border:1px solid var(--line);border-left:4px solid var(--bad);border-radius:3px;padding:12px 15px;background:var(--surface-2)">
+              <div class="row-between">
+                <div><span class="badge badge-bad tabular">${w.correct}/${w.total} (${w.pct}%)</span> <strong style="margin-left:6px">${esc(s.label)}</strong></div>
+                ${l ? `<button class="btn btn-xs" data-action="open-lesson-modal" data-lesson="${l.id}">Fiche complète ${l.code}</button>` : ""}
+              </div>
+              <p style="margin:8px 0 6px 0"><strong>À retenir :</strong> ${esc(s.hint)}</p>
+              ${sec && sec.traps && sec.traps[0] ? `<div class="trap-box" style="background:var(--surface)"><span class="hl-bad">${esc(sec.traps[0].wrong)}</span> → <span class="hl-ok">${esc(sec.traps[0].right)}</span><div class="text-xs-min muted" style="margin-top:3px">${esc(sec.traps[0].why)}</div></div>` : ""}
+            </div>`;
+        }).join("")}
+      </section>` : "";
+
+    return `
+      <div class="official-stripe"></div>
+      <div class="runner-header">
+        <div class="runner-header-inner">
+          <div><div style="font-size:15px;font-weight:700">Bilan — ${esc(rec.title)}</div><div class="text-xs-min muted">${fmtDate(rec.completedAt)}</div></div>
+          <div class="row-wrap">
+            <button class="btn btn-sm" data-action="close-summary-dashboard">Tableau de bord</button>
+            <button class="btn btn-sm" data-action="start-custom" data-cmode="mixed">Test ciblé 25 Q</button>
+            <button class="btn btn-primary btn-sm" data-action="close-summary-back">Retour</button>
+          </div>
+        </div>
+      </div>
+      <main class="runner-body stack-md">
+        <div class="kpi-grid">
+          <div class="kpi-card"><p class="kpi-label">Score brut</p><p class="kpi-value">${rec.score} / ${rec.total}</p><div class="kpi-meta"><span class="badge ${rec.pct >= 80 ? "badge-ok" : "badge-warn"} tabular">${rec.pct} %</span></div></div>
+          <div class="kpi-card"><p class="kpi-label">Estimation section</p><p class="kpi-value">${rec.estScore} / 495</p><div class="kpi-meta">${rec.category === "exam" ? "Examen complet 100 Q" : "Projection indicative"}</div></div>
+          <div class="kpi-card"><p class="kpi-label">Temps actif total</p><p class="kpi-value">${fmtTime(rec.activeSec)}</p><div class="kpi-meta">Hors lecture des corrections</div></div>
+          <div class="kpi-card"><p class="kpi-label">Cadence moyenne</p><p class="kpi-value" style="color:${rec.avgSec <= tgtQ ? "var(--ok)" : "var(--bad)"}">${rec.avgSec} s / Q</p><div class="kpi-meta">${esc(paceLabel)}</div></div>
+        </div>
+
+        ${miniCourseHtml}
+
+        <div class="split-pane">
+          <section class="panel"><h2 class="section-title" style="margin-bottom:10px">Résultats par partie</h2><table class="data-table"><thead><tr><th>Partie</th><th>Score</th><th>%</th></tr></thead><tbody>${Object.entries(sum.byPart).map(([p,v])=>`<tr><td><strong>${esc(p)}</strong></td><td class="tabular">${v.correct}/${v.total}</td><td class="tabular">${Math.round(100*v.correct/v.total)}%</td></tr>`).join("")}</tbody></table></section>
+          <section class="panel"><h2 class="section-title" style="margin-bottom:10px">Détail par sous-notion</h2><table class="data-table"><thead><tr><th>Sous-notion</th><th>Score</th></tr></thead><tbody>${Object.entries(sum.bySub || {}).map(([sid,v])=>`<tr><td>${esc(subTopicLabel(sid))}</td><td class="tabular">${v.correct}/${v.total} (${Math.round(100*v.correct/v.total)}%)</td></tr>`).join("")}</tbody></table></section>
+        </div>
+
+        <section class="panel">
+          <div class="panel-header">
+            <h2 class="section-title">Revue détaillée (${filtered.length})</h2>
+            <div class="seg-group">
+              <button class="seg-btn ${state.summaryFilter === "all" ? "active" : ""}" data-action="summary-filter" data-filter="all">Toutes (${sum.items.length})</button>
+              <button class="seg-btn ${state.summaryFilter === "errors" ? "active" : ""}" data-action="summary-filter" data-filter="errors">Erreurs (${sum.items.filter(x=>!x.ok).length})</button>
+            </div>
+          </div>
+          ${filtered.map(({ unit, q, chosen }) => `<div style="margin-bottom:12px"><span class="badge" style="margin-bottom:4px">${esc(unit.part)} · Q${q.qNum}</span>${renderCorrectionBlock(q, chosen, unit.kind === "single")}</div>`).join("") || `<p class="muted">Aucune erreur sur cette session.</p>`}
+        </section>
+      </main>`;
+  }
+
+  function renderLessonModal() {
+    if (!lessonModal) return "";
+    const l = cache.lessonMap[lessonModal.lessonId];
+    if (!l) return "";
+    return `<div class="modal-backdrop" data-action="close-modal-bg"><div class="modal-dialog"><div class="modal-head"><strong>Fiche ${l.code} — ${esc(l.title)}</strong><button class="btn btn-sm" data-action="close-modal">Fermer</button></div><div class="modal-body">${renderLessonContent(l)}</div></div></div>`;
+  }
+
+  function render() {
+    applyTheme();
+    const app = document.getElementById("app");
+    if (loadingMsg) {
+      app.innerHTML = `${renderHeader()}<main class="container"><div class="panel" style="text-align:center;padding:48px 20px"><strong>${esc(loadingMsg)}</strong></div></main>`;
+      return;
+    }
+    if (state.summarySession) {
+      viewMode = "summary";
+      app.innerHTML = renderSummary() + renderLessonModal();
+    } else if (state.activeSession && viewMode === "runner") {
+      app.innerHTML = renderRunner() + renderLessonModal();
+      updateTimerDOM();
+    } else {
+      viewMode = "shell";
+      let body = "";
+      if (state.activeTab === "dashboard") body = renderDashboard();
+      else if (state.activeTab === "lessons") body = renderLessonsTab();
+      else if (state.activeTab === "focus") body = renderFocusTab();
+      else if (state.activeTab === "practice") body = renderPracticeTab();
+      else if (state.activeTab === "exams") body = renderExamsTab();
+      else if (state.activeTab === "custom") body = renderCustomTab();
+      else if (state.activeTab === "listening") body = renderListeningTab();
+      else if (state.activeTab === "tips") body = renderTipsTab();
+      app.innerHTML = `${renderHeader()}<main class="container">${body}</main><footer class="site-footer"><span>Plateforme locale &amp; GitHub Pages — Progression sauvegardée dans votre navigateur.</span><span>V2 · Build 2026-12-29 15:46 UTC — 12 fiches · 41 sous-notions · 2413 questions (ETS 995 · V1 1323 · Listening 95)</span></footer>${renderLessonModal()}`;
+    }
+  }
+
+  /* ================== EVENTS ================== */
+  document.addEventListener("click", async (e) => {
+    const btn = e.target.closest("[data-action]");
+    if (!btn) return;
+    const act = btn.getAttribute("data-action");
+    if (act === "close-modal-bg" && e.target !== btn) return;
+
+    switch (act) {
+      case "tab": {
+        stopSpeech();
+        const t = btn.getAttribute("data-tab");
+        state.activeTab = t; viewMode = "shell"; state.summarySession = null; saveState();
+        await ensureTabLoaded(t);
+        break;
+      }
+      case "toggle-topic": {
+        const g = btn.getAttribute("data-topic");
+        state.expandedTopics[g] = !state.expandedTopics[g]; saveState(); render(); break;
+      }
+      case "chart-sub":
+        state.chartScope = btn.getAttribute("data-scope"); saveState(); window.scrollTo(0, 0); render(); break;
+      case "select-lesson":
+        state.selectedLessonId = btn.getAttribute("data-lesson"); state.mobileLessonView = "detail"; saveState(); render(); break;
+      case "lesson-back":
+        state.mobileLessonView = "list"; render(); break;
+      case "goto-lesson":
+        state.selectedLessonId = btn.getAttribute("data-lesson"); state.activeTab = "lessons"; state.mobileLessonView = "detail"; viewMode = "shell"; state.summarySession = null; saveState(); window.scrollTo(0, 0); render(); break;
+      case "goto-focus":
+        state.selectedFocusTopic = btn.getAttribute("data-topic"); state.activeTab = "focus"; viewMode = "shell"; state.summarySession = null; saveState(); window.scrollTo(0, 0);
+        await ensureTabLoaded("focus"); break;
+      case "select-focus-topic":
+        state.selectedFocusTopic = btn.getAttribute("data-topic"); saveState();
+        await ensureTabLoaded("focus"); break;
+      case "practice-tier":
+        state.practiceTier = btn.getAttribute("data-tier"); saveState();
+        await ensureTabLoaded("practice"); break;
+      case "practice-filter":
+        state.practiceFilter = btn.getAttribute("data-filter"); saveState(); render(); break;
+      case "exam-tier":
+        state.examTier = btn.getAttribute("data-tier"); saveState(); render(); break;
+      case "exam-mode":
+        state.examMode = btn.getAttribute("data-mode"); saveState(); render(); break;
+      case "start-focus":
+        await startFocusSet(btn.getAttribute("data-topic"), btn.getAttribute("data-set")); break;
+      case "start-practice":
+        await startPracticeSet(btn.getAttribute("data-tier"), btn.getAttribute("data-kind"), btn.getAttribute("data-set")); break;
+      case "start-exam":
+        await startExam(btn.getAttribute("data-tier"), btn.getAttribute("data-exam")); break;
+      case "start-custom":
+        await startPersonalizedTest(btn.getAttribute("data-cmode")); break;
+      case "start-listening":
+        await startListeningPart(btn.getAttribute("data-lpart")); break;
+      case "ls-play": playCurrentListeningUnit(); break;
+      case "ls-stop": stopSpeech(); break;
+      case "toggle-hint": {
+        const qid = btn.getAttribute("data-qid");
+        state.activeHints[qid] = !state.activeHints[qid]; render(); break;
+      }
+      case "resume":
+        if (!state.activeSession) break;
+        viewMode = "runner";
+        if (state.activeSession.mode === "strict" || !state.activeSession.validatedUnits[state.activeSession.unitIndex]) startTimer();
+        else pauseReason = "correction";
+        window.scrollTo(0, 0); render(); break;
+      case "discard":
+        stopSpeech(); pauseTimer(null); state.activeSession = null; saveState(); render(); break;
+      case "exit-session":
+        stopSpeech(); if (state.activeSession) pauseTimer("manual"); viewMode = "shell"; saveState(); render(); break;
+      case "select-opt": {
+        const sess = state.activeSession;
+        if (!sess || (sess.mode !== "strict" && sess.validatedUnits[sess.unitIndex])) break;
+        sess.answers[btn.getAttribute("data-qid")] = parseInt(btn.getAttribute("data-opt"), 10);
+        saveState(); render(); break;
+      }
+      case "validate-unit": {
+        const sess = state.activeSession;
+        if (!sess) break;
+        stopSpeech();
+        sess.validatedUnits[sess.unitIndex] = true;
+        pauseTimer("correction"); saveState(); render(); break;
+      }
+      case "next-unit": {
+        const sess = state.activeSession;
+        if (!sess || sess.unitIndex >= sess.units.length - 1) break;
+        stopSpeech();
+        sess.unitIndex += 1;
+        sess.unitElapsedSec = 0;
+        if (sess.mode === "strict" || !sess.validatedUnits[sess.unitIndex]) startTimer();
+        else pauseTimer("correction");
+        window.scrollTo(0, 0); saveState(); render(); break;
+      }
+      case "prev-unit": {
+        const sess = state.activeSession;
+        if (!sess || sess.unitIndex <= 0) break;
+        sess.unitIndex -= 1; sess.unitElapsedSec = 0; window.scrollTo(0, 0); saveState(); render(); break;
+      }
+      case "goto-unit": {
+        const sess = state.activeSession;
+        const idx = parseInt(btn.getAttribute("data-idx"), 10);
+        if (sess && idx >= 0 && idx < sess.units.length) { sess.unitIndex = idx; sess.unitElapsedSec = 0; window.scrollTo(0, 0); saveState(); render(); }
+        break;
+      }
+      case "toggle-nav": strictShowNav = !strictShowNav; render(); break;
+      case "toggle-pause":
+        if (!state.activeSession) break;
+        if (state.activeSession.timerRunning) pauseTimer("manual"); else startTimer();
+        break;
+      case "finish-session": finishSession(); break;
+      case "jump-doc": {
+        const t = document.getElementById("doc-anchor-" + btn.getAttribute("data-doc"));
+        if (t) t.scrollIntoView({ behavior: "smooth", block: "start" });
+        break;
+      }
+      case "open-lesson-modal": {
+        const was = !!(state.activeSession && state.activeSession.timerRunning);
+        if (was && state.activeSession.mode !== "strict") pauseTimer("modal");
+        lessonModal = { lessonId: btn.getAttribute("data-lesson"), wasRunning: was }; render(); break;
+      }
+      case "close-modal":
+      case "close-modal-bg": {
+        const was = lessonModal && lessonModal.wasRunning; lessonModal = null;
+        if (was && state.activeSession && (state.activeSession.mode === "strict" || !state.activeSession.validatedUnits[state.activeSession.unitIndex])) startTimer();
+        render(); break;
+      }
+      case "summary-filter": state.summaryFilter = btn.getAttribute("data-filter"); render(); break;
+      case "close-summary-dashboard": state.summarySession = null; state.activeTab = "dashboard"; viewMode = "shell"; saveState(); window.scrollTo(0, 0); render(); break;
+      case "close-summary-back": state.summarySession = null; viewMode = "shell"; saveState(); window.scrollTo(0, 0); render(); break;
+      case "export": {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a"); a.href = url; a.download = `toeic_v2_progression_${new Date().toISOString().slice(0,10)}.json`;
+        document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url); break;
+      }
+      case "reset-ask": state.confirmReset = true; render(); break;
+      case "reset-cancel": state.confirmReset = false; render(); break;
+      case "reset-confirm":
+        stopSpeech(); pauseTimer(null); localStorage.removeItem(STORAGE_KEY); state = defaultState(); render(); break;
+    }
+  });
+
+  document.addEventListener("change", (e) => {
+    const el = e.target, act = el.getAttribute("data-action");
+    if (act === "theme") { state.theme = el.value; saveState(); applyTheme(); }
+    else if (act === "history-filter") { state.historyFilter = el.value; saveState(); render(); }
+    else if (act === "chart-scope") { state.chartScope = el.value; saveState(); render(); }
+    else if (act === "ls-accent") { state.lsAccent = el.value; saveState(); render(); }
+    else if (act === "ls-rate") { state.lsRate = parseFloat(el.value) || 1.0; saveState(); render(); }
+    else if (act === "ls-preread") { state.lsPreRead = !!el.checked; saveState(); }
+    else if (act === "import" && el.files && el.files[0]) {
+      const r = new FileReader();
+      r.onload = () => {
+        try {
+          const parsed = JSON.parse(String(r.result));
+          if (parsed && typeof parsed === "object") {
+            state = Object.assign(defaultState(), parsed, { confirmReset: false });
+            saveState(); render();
+          }
+        } catch (err) {}
+      };
+      r.readAsText(el.files[0]);
+    }
+  });
+
+  document.addEventListener("input", (e) => {
+    if (e.target.getAttribute("data-action") === "lesson-search") {
+      state.lessonSearch = e.target.value;
+      const pos = e.target.selectionStart;
+      render();
+      const inp = document.getElementById("lesson-search");
+      if (inp) { inp.focus(); try { inp.setSelectionRange(pos, pos); } catch (_) {} }
+    }
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (lessonModal) {
+      if (e.key === "Escape") {
+        const was = lessonModal.wasRunning; lessonModal = null;
+        if (was && state.activeSession && (state.activeSession.mode === "strict" || !state.activeSession.validatedUnits[state.activeSession.unitIndex])) startTimer();
+        render();
+      }
+      return;
+    }
+    const tag = (e.target && e.target.tagName) || "";
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+    if (viewMode !== "runner" || !state.activeSession) return;
+    const sess = state.activeSession, u = sess.units[sess.unitIndex];
+    const isVal = !!sess.validatedUnits[sess.unitIndex] && sess.mode !== "strict";
+    if (u.kind === "single") {
+      const map = { a: 0, b: 1, c: 2, d: 3, "1": 0, "2": 1, "3": 2, "4": 3 };
+      const k = e.key.toLowerCase();
+      if (!isVal && k in map) { sess.answers[u.questions[0].id] = map[k]; saveState(); render(); return; }
+      if (e.key === "Enter") {
+        e.preventDefault();
+        if (sess.mode === "strict") { if (sess.unitIndex < sess.units.length - 1) { sess.unitIndex += 1; sess.unitElapsedSec = 0; saveState(); render(); } }
+        else if (!isVal) { if (sess.answers[u.questions[0].id] != null) { sess.validatedUnits[sess.unitIndex] = true; pauseTimer("correction"); saveState(); render(); } }
+        else { if (sess.unitIndex < sess.units.length - 1) { sess.unitIndex += 1; sess.unitElapsedSec = 0; startTimer(); window.scrollTo(0, 0); saveState(); render(); } else finishSession(); }
+      }
+    }
+  });
+
+  if (window.speechSynthesis && window.speechSynthesis.onvoiceschanged !== undefined) {
+    window.speechSynthesis.onvoiceschanged = () => { if (state && state.activeTab === "listening" && viewMode === "shell") render(); };
+  }
+
+  (async function boot() {
+    state = loadState();
+    if (state.activeSession && state.activeSession.timerRunning) {
+      state.activeSession.timerRunning = false; pauseReason = "manual"; saveState();
+    }
+    try {
+      await initData();
+      if (state.activeTab === "focus" || state.activeTab === "practice" || state.activeTab === "listening") {
+        await ensureTabLoaded(state.activeTab);
+      } else {
+        render();
+      }
+    } catch (err) {
+      document.getElementById("app").innerHTML = `<div style="padding:32px;max-width:640px;margin:40px auto;background:#fff;border:1px solid #d5dae2;border-radius:4px"><h2>Erreur de chargement</h2><p>${esc(err.message)}</p><p class="muted">Assurez-vous d'ouvrir la page via un serveur HTTP (ex. GitHub Pages) ou utilisez la version autonome hors-ligne <code>toeic_prep.html</code>.</p></div>`;
+    }
+  })();
+})();
+</script>
+<!-- ARTIFACT_STAMP -->
+</body>
+</html>
